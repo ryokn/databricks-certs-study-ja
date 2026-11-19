@@ -1,0 +1,1 @@
+PASS: exact embedded JS; 240 option selections/checks; 60/60 all-correct; 0/60 all-wrong; per-domain scoring; progress reload; re-selection; filters; reset confirmation; JSON import/export; retired progress keys are not migrated; invalid state; blocked storage fallback; coverage 54 rows each with at least one question.
