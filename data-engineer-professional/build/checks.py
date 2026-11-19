@@ -31,6 +31,39 @@ def markdown_question_map(guide_text):
     return found
 
 
+NEW_EXAM_WEIGHTS = [23, 12, 12, 10, 15, 8, 5, 10, 5]
+NEW_EXAM_RELATIONS = {'引き継ぎ', '引き継ぎ・統合', '改称', '分割'}
+
+
+def current_domains(raw):
+    """Mock-exam domains. newExam is study metadata and is not a scored domain."""
+    assert isinstance(raw, dict) and raw, 'domains.json is empty'
+    assert 'newExam' in raw, 'domains.json is missing newExam metadata'
+    current = {key: value for key, value in raw.items() if key != 'newExam'}
+    assert current, 'current domains are missing'
+    return current, raw['newExam']
+
+
+def validate_new_exam(new_exam):
+    domains = new_exam.get('domains')
+    assert isinstance(domains, list) and len(domains) == 9, 'new exam must have 9 domains'
+    weights = [item['weight'] for item in domains]
+    assert weights == NEW_EXAM_WEIGHTS, weights
+    assert sum(weights) == 100, 'new exam weights must total 100'
+    assert [item['section'] for item in domains] == list(range(1, 10))
+    for item in domains:
+        assert item.get('name'), item
+        assert item.get('relation') in NEW_EXAM_RELATIONS, item
+        assert isinstance(item.get('fromSections'), list) and item['fromSections'], item
+    removed = new_exam.get('removedObjectives')
+    merged = new_exam.get('mergedDomains')
+    split = new_exam.get('splitDomains')
+    assert isinstance(removed, list) and removed, 'removed objectives must be listed'
+    assert any(item.get('fromSection') == 4 and item.get('intoSection') == 2 for item in merged), merged
+    assert any(item.get('fromSection') == 10 and 5 in item.get('intoSections', []) and 9 in item.get('intoSections', []) for item in split), split
+    assert new_exam.get('scoredQuestions') == 60
+
+
 def source_check_results(record):
     results = record.get('results') if isinstance(record, dict) else None
     if not isinstance(results, list):
@@ -46,13 +79,16 @@ def validate(base=None):
     base = Path(base) if base else Path(__file__).resolve().parent
     root = base.parent
     questions = load_json(base / 'questions.json')
-    domains = load_json(base / 'domains.json')
+    domains, new_exam = current_domains(load_json(base / 'domains.json'))
+    validate_new_exam(new_exam)
     coverage = load_json(base / 'coverage.json')
     guide = (root / 'databricks-de-professional-study-guide.md').read_text()
     checks = source_check_results(load_json(base / 'source-checks.json'))
 
     assert isinstance(questions, list) and questions, 'questions.json is empty'
-    assert isinstance(domains, dict) and domains, 'domains.json is empty'
+    assert '12/7' in guide and '公式に明記されていません' in guide
+    for topic in ('状態付き', 'stored_as_scd_type', 'Lakeflow Connect', 'Iceberg', 'VARIANT', 'ai_query', 'OpenSharing', 'Clean Rooms', 'Predictive Optimization', 'CLUSTER BY AUTO', 'Delta cache', 'ABAC', 'Metric Views'):
+        assert topic in guide, topic
     assert isinstance(coverage, list) and coverage, 'coverage.json is empty'
     assert sum(d['weight'] for d in domains.values()) == 100, 'domain weights must total 100'
     assert sum(d['count'] for d in domains.values()) == len(questions), 'domain counts must equal question count'

@@ -110,6 +110,12 @@
       "title": "Databricks SDK for Python | Databricks on AWS"
     },
     {
+      "url": "https://docs.databricks.com/aws/en/iceberg/",
+      "status": 200,
+      "final_url": "https://docs.databricks.com/aws/en/iceberg/",
+      "title": "What is Apache Iceberg in Databricks? | Databricks on AWS"
+    },
+    {
       "url": "https://docs.databricks.com/aws/en/ingestion/",
       "status": 200,
       "final_url": "https://docs.databricks.com/aws/en/ingestion/",
@@ -186,6 +192,12 @@
       "status": 200,
       "final_url": "https://docs.databricks.com/aws/en/libraries/",
       "title": "Install libraries | Databricks on AWS"
+    },
+    {
+      "url": "https://docs.databricks.com/aws/en/opensharing/",
+      "status": 200,
+      "final_url": "https://docs.databricks.com/aws/en/opensharing/",
+      "title": "What is OpenSharing? | Databricks on AWS"
     },
     {
       "url": "https://docs.databricks.com/aws/en/notebooks/debugger",
@@ -270,6 +282,12 @@
       "status": 200,
       "final_url": "https://docs.databricks.com/aws/en/structured-streaming/foreach",
       "title": "Use foreachBatch to write to arbitrary data sinks | Databricks on AWS"
+    },
+    {
+      "url": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+      "status": 200,
+      "final_url": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+      "title": "Apply watermarks to control data processing thresholds | Databricks on AWS"
     },
     {
       "url": "https://docs.databricks.com/aws/en/tables/clustering",

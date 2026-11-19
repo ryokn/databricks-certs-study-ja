@@ -11,10 +11,14 @@ const html = fs.readFileSync(path.join(root, 'databricks-de-professional-mock-ex
 const guide = fs.readFileSync(path.join(root, 'databricks-de-professional-study-guide.md'), 'utf8');
 const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
 const questions = JSON.parse(fs.readFileSync(path.join(__dirname, 'questions.json'), 'utf8'));
-const domains = JSON.parse(fs.readFileSync(path.join(__dirname, 'domains.json'), 'utf8'));
+const domainsFile = JSON.parse(fs.readFileSync(path.join(__dirname, 'domains.json'), 'utf8'));
 const coverage = JSON.parse(fs.readFileSync(path.join(__dirname, 'coverage.json'), 'utf8'));
 const sourceChecks = JSON.parse(fs.readFileSync(path.join(__dirname, 'source-checks.json'), 'utf8'));
 
+assert.equal(domainsFile.newExam.domains.length, 9);
+assert.deepEqual(domainsFile.newExam.domains.map((domain) => domain.weight), [23, 12, 12, 10, 15, 8, 5, 10, 5]);
+assert.equal(domainsFile.newExam.domains.reduce((sum, domain) => sum + domain.weight, 0), 100);
+const domains = Object.fromEntries(Object.entries(domainsFile).filter(([key]) => key !== 'newExam'));
 assert.equal(questions.length, Object.values(domains).reduce((sum, domain) => sum + domain.count, 0));
 assert.equal(new Set(questions.map((question) => question.id)).size, questions.length);
 assert.equal(html.includes('模試40問'), false);
