@@ -58,5 +58,179 @@
     "section": 10,
     "weight": 6,
     "count": 3
+  },
+  "newExam": {
+    "id": "dep-outline-2026-11-20",
+    "label": "2026-11-20以降の新試験（9区分）",
+    "scoredQuestions": 60,
+    "weightSource": "日本語公式Exam Guide Oct 2026_JA の新しい試験アウトライン",
+    "note": "模試の採点、分野フィルタ、count は現行10区分のエントリだけを使う。newExam は学習用の配点であり、問題を持たない。",
+    "domains": [
+      {
+        "section": 1,
+        "name": "コード開発",
+        "weight": 23,
+        "relation": "引き継ぎ",
+        "fromSections": [
+          1
+        ],
+        "added": [
+          "状態付きStreaming",
+          "SQLとUC関数を含むUDF",
+          "AUTO CDCのSCD",
+          "サーバーレスの性能モード"
+        ]
+      },
+      {
+        "section": 2,
+        "name": "取り込みと取得",
+        "weight": 12,
+        "relation": "引き継ぎ・統合",
+        "fromSections": [
+          2,
+          4
+        ],
+        "added": [
+          "Iceberg",
+          "Lakeflow ConnectのCDC",
+          "OpenSharing",
+          "Clean Rooms"
+        ]
+      },
+      {
+        "section": 3,
+        "name": "データ操作",
+        "weight": 12,
+        "relation": "改称",
+        "fromSections": [
+          3
+        ],
+        "added": [
+          "VARIANT",
+          "ai_query"
+        ]
+      },
+      {
+        "section": 4,
+        "name": "モニタリングとアラート",
+        "weight": 10,
+        "relation": "引き継ぎ",
+        "fromSections": [
+          5
+        ],
+        "added": [
+          "SDK",
+          "Lakehouseアラートの対象拡大"
+        ]
+      },
+      {
+        "section": 5,
+        "name": "コスト・パフォーマンス最適化",
+        "weight": 15,
+        "relation": "引き継ぎ",
+        "fromSections": [
+          6,
+          10
+        ],
+        "added": [
+          "Predictive Optimization",
+          "CLUSTER BY AUTO",
+          "Delta cache"
+        ]
+      },
+      {
+        "section": 6,
+        "name": "セキュリティとコンプライアンス",
+        "weight": 8,
+        "relation": "引き継ぎ",
+        "fromSections": [
+          7
+        ],
+        "added": [
+          "ABAC"
+        ]
+      },
+      {
+        "section": 7,
+        "name": "ガバナンス",
+        "weight": 5,
+        "relation": "引き継ぎ",
+        "fromSections": [
+          8
+        ],
+        "added": [
+          "タグとコメントの明示"
+        ]
+      },
+      {
+        "section": 8,
+        "name": "デバッグとデプロイ",
+        "weight": 10,
+        "relation": "引き継ぎ",
+        "fromSections": [
+          9
+        ],
+        "added": []
+      },
+      {
+        "section": 9,
+        "name": "データモデリング",
+        "weight": 5,
+        "relation": "分割",
+        "fromSections": [
+          10
+        ],
+        "added": [
+          "Icebergのレイアウト",
+          "Materialized Views",
+          "Metric Views"
+        ]
+      }
+    ],
+    "removedObjectives": [
+      {
+        "current": "1.11の一部",
+        "summary": "組み込みデバッガー"
+      },
+      {
+        "current": "2.2",
+        "summary": "Deltaの追記専用パイプライン"
+      },
+      {
+        "current": "3.2の一部",
+        "summary": "クラシックAuto Loaderによる隔離"
+      },
+      {
+        "current": "5.2",
+        "summary": "監視手段としてのQuery ProfileとSpark UI"
+      },
+      {
+        "current": "9.3",
+        "summary": "パイプラインデバッグとしてのevent logとSpark UI"
+      },
+      {
+        "current": "4.3",
+        "summary": "任意computeへのライブ共有（独立目標）"
+      }
+    ],
+    "mergedDomains": [
+      {
+        "fromSection": 4,
+        "name": "共有とフェデレーション",
+        "intoSection": 2,
+        "relation": "統合"
+      }
+    ],
+    "splitDomains": [
+      {
+        "fromSection": 10,
+        "name": "モデリング",
+        "intoSections": [
+          5,
+          9
+        ],
+        "relation": "分割"
+      }
+    ]
   }
 }
