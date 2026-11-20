@@ -7,7 +7,7 @@
 - ローカルファイル名: `dep-pro-ch0.mp4`
 - 長さ: 13:20.6
 - この mp4 は git に含めていません。
-- YouTube（限定公開）: （URL追記予定）
+- YouTube（限定公開）: [第0章（13:20）](https://youtu.be/CadS9Lccr9o)
 
 第0章の台本は `ch0/ch0-all/script.md`、チャプターは `ch0/chapters_ch0.txt`、YouTube 用概要欄の草稿は `ch0/youtube_description_ch0.txt`（リポジトリ直下の同名ファイルと同じ内容）です。ビルドは `ch0/build_ch0.py` です。
 

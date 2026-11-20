@@ -24,7 +24,7 @@
 台本・ビルドスクリプト・チャプター表は [`video/`](video/) にあります。完成済みの mp4 と音声キャッシュは git に含めていません。
 
 - 第0章の完成動画（ローカルファイル名 `dep-pro-ch0.mp4`、長さ 13:20.6）は git 管理外です。
-- YouTube（限定公開）: （URL追記予定）
+- YouTube（限定公開）: [第0章（13:20）](https://youtu.be/CadS9Lccr9o)
 
 各話の長さは [`video/README.md`](video/README.md) を参照してください。
 
