@@ -1,0 +1,2 @@
+0:00 3-1 Window関数・join・aggregation
+1:59 3-2 LakeflowとクラシックAuto Loaderで不正データを隔離

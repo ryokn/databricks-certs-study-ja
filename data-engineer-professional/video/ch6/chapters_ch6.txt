@@ -1,0 +1,5 @@
+0:00 6-1 Spark UI・cluster logs・system tables・Query Profileを使う診断
+0:55 6-2 失敗runの修復とパラメーターoverride
+1:51 6-3 Pipeline event logとSpark UIでLakeflow／Sparkをデバッグ
+2:48 6-4 Declarative Automation Bundlesでリソースをbuild/deploy
+3:50 6-5 Git folders（旧Repos）によるGitベースCI/CD

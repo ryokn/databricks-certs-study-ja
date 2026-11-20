@@ -1,0 +1,4 @@
+flowchart LR
+  S[("業務DB")] -->|"① 運ぶ<br/>Connect"| E["CDC表"]
+  E -->|"② 適用<br/>AUTO CDC"| A["SCD表"]
+  A -->|"③ 公開<br/>CDF"| F["下流"]
