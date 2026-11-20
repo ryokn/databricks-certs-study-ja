@@ -200,7 +200,15 @@
 <a id="sec-1-1"></a>
 #### 1.1 ★Bundlesに適したスケーラブルなPythonプロジェクト構造
 
-**何か**：変換ロジック、実行入口、テスト、リソース設定を分離した構成です。**なぜ**：環境ごとの手作業が増えると、同じコミットでも動作が変わるため。**仕組み**：再利用する変換をモジュール化し、Declarative Automation Bundles（旧Databricks Asset Bundles / DABs）のtargetsでdev/prod差を表します。
+**何か**：
+変換ロジック、実行入口、テスト、リソース設定を分離した構成です。
+
+**なぜ**：
+環境ごとの手作業が増えると、同じコミットでも動作が変わるため。
+
+**仕組み**：
+- 再利用する変換をモジュール化します。
+- Declarative Automation Bundles（旧Databricks Asset Bundles / DABs）のtargetsでdev/prod差を表します。
 
 | 置き場所の例 | 役割 | 混同しないもの |
 |---|---|---|
@@ -223,7 +231,15 @@ project/
 <a id="sec-1-2"></a>
 #### 1.2 ★PyPI・wheel・ソースアーカイブの導入と依存関係の切り分け
 
-**何か**：コードが必要とする外部Pythonパッケージを、実行環境へ揃える工程。**なぜ**：対話ノートブックとジョブで環境が異なるとimportや型の互換性で失敗します。**仕組み**：パッケージの配布元・版・Python/Runtime互換性・実際のタスク環境を記録して、最小importで切り分けます。
+**何か**：
+コードが必要とする外部Pythonパッケージを、実行環境へ揃える工程。
+
+**なぜ**：
+対話ノートブックとジョブで環境が異なるとimportや型の互換性で失敗します。
+
+**仕組み**：
+- パッケージの配布元・版・Python/Runtime互換性・実際のタスク環境を記録します。
+- 最小importで切り分けます。
 
 | 配布形態 | 主な用途 | 注意 |
 |---|---|---|
@@ -231,8 +247,9 @@ project/
 | wheel | 自作処理の配布 | 対応Python・プラットフォーム |
 | ソースアーカイブ | ソースからインストール | ビルド依存・再現性 |
 
+そのタスクと同じ環境で、バージョンとimport先を確認する例。
+
 ```python
-# そのタスクと同じ環境で、バージョンとimport先を確認する例。
 import importlib.metadata as metadata
 print(metadata.version('requests'))
 ```
@@ -242,7 +259,15 @@ print(metadata.version('requests'))
 <a id="sec-1-3"></a>
 #### 1.3 ★Pandas UDF・Python UDFの開発と選択
 
-**何か**：標準関数で表現しにくい処理をユーザー定義関数として呼び出す仕組み。**なぜ**：独自の処理を分散処理へ組み込む必要があるため。**仕組み**：Python UDFはPython処理、Pandas UDFはバッチ単位のベクトル化処理を活用します。型・NULL・依存関係の契約を明確にします。
+**何か**：
+標準関数で表現しにくい処理をユーザー定義関数として呼び出す仕組み。
+
+**なぜ**：
+独自の処理を分散処理へ組み込む必要があるため。
+
+**仕組み**：
+- Python UDFはPython処理、Pandas UDFはバッチ単位のベクトル化処理を活用します。
+- 型・NULL・依存関係の契約を明確にします。
 
 | 候補 | 適する場合 | 罠 |
 |---|---|---|
@@ -268,10 +293,19 @@ ETLは抽出・変換・格納の流れです。本番では変換式だけで�
 <a id="sec-1-4"></a>
 #### 1.4 ★Lakeflow PipelinesとAuto Loaderによるバッチ／Streamingの本番パイプライン
 
-**何か**：クラウドへ届くファイル等を取り込み、依存するテーブルを継続的に作る仕組み。**なぜ**：手動の全件読取りでは到着の追跡、再処理、品質確認が属人化するため。**仕組み**：Auto Loaderが増分取り込みを支え、Lakeflowが依存関係・状態・更新を管理します。
+**何か**：
+クラウドへ届くファイル等を取り込み、依存するテーブルを継続的に作る仕組み。
+
+**なぜ**：
+手動の全件読取りでは到着の追跡、再処理、品質確認が属人化するため。
+
+**仕組み**：
+- Auto Loaderが増分取り込みを支えます。
+- Lakeflowが依存関係・状態・更新を管理します。
+
+Lakeflow pipeline内。専用演習VolumeのJSONを想定。
 
 ```sql
--- Lakeflow pipeline内。専用演習VolumeのJSONを想定。
 CREATE OR REFRESH STREAMING TABLE main.study.raw_events
 AS SELECT * FROM STREAM read_files(
   '/Volumes/main/study/input', format => 'json'
@@ -289,11 +323,24 @@ AS SELECT * FROM STREAM read_files(
 <a id="sec-1-5"></a>
 #### 1.5 ★JobsのUI・API・CLIによるETLの作成と自動化
 
-**何か**：複数タスクの依存と実行を管理するLakeflow Jobs。**なぜ**：ノートブックを個別に手動実行すると順序や回復が不安定になるため。**仕組み**：ジョブ定義を作り、スケジュールやトリガーでrunを起動し、task結果を追跡します。
+**何か**：
+複数タスクの依存と実行を管理するLakeflow Jobs。
+
+**なぜ**：
+ノートブックを個別に手動実行すると順序や回復が不安定になるため。
+
+**仕組み**：
+- ジョブ定義を作ります。
+- スケジュールやトリガーでrunを起動します。
+- task結果を追跡します。
+
+コマンド例。実行・外部変更は本教材では行わない。
 
 ```bash
-# コマンド例。実行・外部変更は本教材では行わない。
 databricks jobs get <job-id>
+```
+
+```bash
 databricks jobs get-run <run-id>
 ```
 
@@ -308,7 +355,15 @@ databricks jobs get-run <run-id>
 <a id="sec-1-6"></a>
 #### 1.6 ★Streaming TableとMaterialized Viewの利点・欠点
 
-**何か**：STは到着行の増分処理、MVはクエリ結果の物理保存と更新に使います。**なぜ**：同じSQLに見えても、入力履歴の変更や再計算の意味が異なるため。**仕組み**：STはストリーミングの意味で処理し、MVは結果全体を維持する更新計画を使います。
+**何か**：
+STは到着行の増分処理、MVはクエリ結果の物理保存と更新に使います。
+
+**なぜ**：
+同じSQLに見えても、入力履歴の変更や再計算の意味が異なるため。
+
+**仕組み**：
+- STはストリーミングの意味で処理します。
+- MVは結果全体を維持する更新計画を使います。
 
 | 要件 | 第一候補 | 条件 |
 |---|---|---|
@@ -316,8 +371,9 @@ databricks jobs get-run <run-id>
 | 過去データの修正を含む集計 | MV | 増分可否・完全再計算のコストを確認 |
 | 物理保存せず参照時に計算 | 通常View | 元の計算負担が残る |
 
+Lakeflow pipeline内のMVの例。
+
 ```sql
--- Lakeflow pipeline内のMVの例。
 CREATE OR REFRESH MATERIALIZED VIEW main.study.daily_sales
 AS SELECT sale_date, SUM(amount) AS total
 FROM main.study.sales GROUP BY sale_date;
@@ -328,10 +384,24 @@ FROM main.study.sales GROUP BY sale_date;
 <a id="sec-1-7"></a>
 #### 1.7 ★AUTO CDC（旧APPLY CHANGES）による変更適用
 
-**何か**：CDCイベントからターゲットの現在状態や履歴を維持する処理。**なぜ**：到着順が乱れた同一キーの更新を、単純なappendで扱えないため。**仕組み**：キー、SEQUENCE BY、削除の意味、SCD Type 1/2を定義します。
+**何か**：
+CDCイベントからターゲットの現在状態や履歴を維持する処理。
+
+**なぜ**：
+到着順が乱れた同一キーの更新を、単純なappendで扱えないため。
+
+**仕組み**：
+- 次を定義します。
+  - キー
+  - SEQUENCE BY
+  - 削除の意味
+  - SCD Type 1/2
 
 ```sql
 CREATE OR REFRESH STREAMING TABLE main.study.customer_history;
+```
+
+```sql
 CREATE FLOW customer_cdc AS AUTO CDC INTO main.study.customer_history
 FROM STREAM(main.study.cdc_events)
 KEYS (id)
@@ -352,7 +422,14 @@ STORED AS SCD TYPE 2;
 <a id="sec-1-8"></a>
 #### 1.8 ★Structured StreamingとLakeflow Pipelinesの使い分け
 
-**何か**：Structured Streamingは自分で実行・状態・sinkを組み立てるAPI、Lakeflowはテーブル等の定義から依存と更新を管理する宣言型の仕組みです。**なぜ**：運用工数と自由度のトレードオフを判断するため。**仕組み**：標準的な取り込み・品質・CDCを宣言するか、特殊な外部sink等を自前制御するかで選びます。
+**何か**：
+Structured Streamingは自分で実行・状態・sinkを組み立てるAPI、Lakeflowはテーブル等の定義から依存と更新を管理する宣言型の仕組みです。
+
+**なぜ**：
+運用工数と自由度のトレードオフを判断するため。
+
+**仕組み**：
+- 標準的な取り込み・品質・CDCを宣言するか、特殊な外部sink等を自前制御するかで選びます。
 
 | 判断軸 | Structured Streaming | Lakeflow |
 |---|---|---|
@@ -360,8 +437,9 @@ STORED AS SCD TYPE 2;
 | 依存・品質・更新の運用 | 実装責務が大きい | 統合して管理しやすい |
 | checkpoint・再実行 | 自前設定と整合確認 | フレームワーク管理の範囲がある |
 
+任意sinkを扱う形の例。外部副作用には別途冪等性が必要。
+
 ```python
-# 任意sinkを扱う形の例。外部副作用には別途冪等性が必要。
 query = (events.writeStream.foreachBatch(write_idempotently)
          .option('checkpointLocation', checkpoint_dir).start())
 ```
@@ -371,7 +449,15 @@ query = (events.writeStream.foreachBatch(write_idempotently)
 <a id="sec-1-9"></a>
 #### 1.9 ★If/Else・For Eachによる制御フロー
 
-**何か**：If/Elseは条件分岐、For Eachは入力配列ごとの反復。**なぜ**：品質結果や対象一覧に応じて同じジョブを柔軟に動かすため。**仕組み**：条件結果への依存を作り、For Eachの入れ子タスクへ各要素をパラメーターとして渡します。
+**何か**：
+If/Elseは条件分岐、For Eachは入力配列ごとの反復。
+
+**なぜ**：
+品質結果や対象一覧に応じて同じジョブを柔軟に動かすため。
+
+**仕組み**：
+- 条件結果への依存を作ります。
+- For Eachの入れ子タスクへ各要素をパラメーターとして渡します。
 
 ```text
 For Each Inputs: [{"table":"sales"},{"table":"orders"}]
@@ -389,7 +475,15 @@ For Each Inputs: [{"table":"sales"},{"table":"orders"}]
 <a id="sec-1-10"></a>
 #### 1.10 ★環境・依存・高メモリ・自動最適化の再試行設定
 
-**何か**：ワークロードに合う実行資源と、再試行の動作を選ぶ設定。**なぜ**：メモリ不足と、二重の外部副作用では解決策が違うため。**仕組み**：実行環境の依存を定義し、ノートブックの高メモリ要件や、serverless自動最適化による追加再試行を確認します。
+**何か**：
+ワークロードに合う実行資源と、再試行の動作を選ぶ設定。
+
+**なぜ**：
+メモリ不足と、二重の外部副作用では解決策が違うため。
+
+**仕組み**：
+- 実行環境の依存を定義します。
+- ノートブックの高メモリ要件や、serverless自動最適化による追加再試行を確認します。
 
 | 制約 | 判断 |
 |---|---|
@@ -408,13 +502,26 @@ Retry Policy:
 <a id="sec-1-11"></a>
 #### 1.11 ★ユニット／統合テスト・DataFrame.transform・組み込みデバッガー
 
-**何か**：単体テストは小さな変換の正しさ、統合テストは実際のI/Oや権限・依存の接続を確認します。**なぜ**：実行成功や行数一致だけでは、誤った値・型を見逃すため。**仕組み**：変換を関数へ分離し、固定入力と期待DataFrame・スキーマを比較します。
+**何か**：
+単体テストは小さな変換の正しさ、統合テストは実際のI/Oや権限・依存の接続を確認します。
+
+**なぜ**：
+実行成功や行数一致だけでは、誤った値・型を見逃すため。
+
+**仕組み**：
+- 変換を関数へ分離します。
+- 固定入力と期待DataFrame・スキーマを比較します。
 
 ```python
 from pyspark.testing.utils import assertDataFrameEqual, assertSchemaEqual
+```
 
+```python
 def keep_valid(df):
     return df.filter('id IS NOT NULL AND amount >= 0')
+```
+
+```python
 actual = input_df.transform(keep_valid)
 assertDataFrameEqual(actual, expected_df)
 assertSchemaEqual(actual.schema, expected_df.schema)
@@ -433,7 +540,15 @@ assertSchemaEqual(actual.schema, expected_df.schema)
 <a id="sec-2-1"></a>
 ### 2.1 ★Unity Catalog managed tablesが運用を減らす理由
 
-**何か**：UCがメタデータだけでなくデータのライフサイクルも管理するテーブル。**なぜ**：ファイル配置、統計、保守を個々の開発者に任せると運用が増えるため。**仕組み**：プラットフォームの保守・最適化と統合し、権限をテーブル名で扱います。
+**何か**：
+UCがメタデータだけでなくデータのライフサイクルも管理するテーブル。
+
+**なぜ**：
+ファイル配置、統計、保守を個々の開発者に任せると運用が増えるため。
+
+**仕組み**：
+- プラットフォームの保守・最適化と統合します。
+- 権限をテーブル名で扱います。
 
 ```sql
 CREATE TABLE main.study.orders (id BIGINT, amount DECIMAL(12,2)) USING DELTA;
@@ -457,7 +572,16 @@ CREATE TABLE main.study.orders (id BIGINT, amount DECIMAL(12,2)) USING DELTA;
 <a id="sec-2-2"></a>
 ### 2.2 ★Deletion vectors・Liquid Clustering等のDelta最適化
 
-**何か**：更新・削除時の書き換えや、読み取りのファイル量を減らす機能。**なぜ**：CPU追加だけではI/Oや小ファイルの負担を減らせないため。**仕組み**：DVは行の無効化を管理し、Liquidは検索パターンに沿うデータ配置、OPTIMIZEはファイル整理を担います。
+**何か**：
+更新・削除時の書き換えや、読み取りのファイル量を減らす機能。
+
+**なぜ**：
+CPU追加だけではI/Oや小ファイルの負担を減らせないため。
+
+**仕組み**：
+- DVは行の無効化を管理します。
+- Liquidは検索パターンに沿うデータ配置を担います。
+- OPTIMIZEはファイル整理を担います。
 
 ```sql
 OPTIMIZE main.study.orders;
@@ -474,7 +598,16 @@ OPTIMIZE main.study.orders;
 <a id="sec-2-3"></a>
 ### 2.3 ★Data skippingとfile pruningの仕組み
 
-**何か**：クエリに不要なファイルを読まない最適化。**なぜ**：大規模データではI/O量が支配的になりやすいため。**仕組み**：フィルタと統計、partitionやデータ配置を使い、対象を絞り込みます。
+**何か**：
+クエリに不要なファイルを読まない最適化。
+
+**なぜ**：
+大規模データではI/O量が支配的になりやすいため。
+
+**仕組み**：
+- 次を使って対象を絞り込みます。
+  - フィルタと統計
+  - partitionやデータ配置
 
 ```sql
 SELECT SUM(amount) FROM main.study.orders
@@ -491,11 +624,22 @@ WHERE order_date >= DATE '2026-11-01' AND order_date < DATE '2026-12-01';
 <a id="sec-2-4"></a>
 ### 2.4 ★CDFでStreaming Tableの変更追跡制限と遅延に対処
 
-**何か**：Deltaの行変更を公開するChange Data Feed。**なぜ**：通常のappendストリームでは更新・削除を下流へ正しく伝えられないため。**仕組み**：変更種別・commit情報を読み、必要な更新・削除を適用します。
+**何か**：
+Deltaの行変更を公開するChange Data Feed。
+
+**なぜ**：
+通常のappendストリームでは更新・削除を下流へ正しく伝えられないため。
+
+**仕組み**：
+- 変更種別・commit情報を読みます。
+- 必要な更新・削除を適用します。
 
 ```sql
 ALTER TABLE main.study.orders
 SET TBLPROPERTIES (delta.enableChangeDataFeed = true);
+```
+
+```sql
 SELECT _change_type, _commit_version, id
 FROM table_changes('main.study.orders', 12, 15);
 ```
@@ -511,7 +655,15 @@ FROM table_changes('main.study.orders', 12, 15);
 <a id="sec-2-5"></a>
 ### 2.5 ★Query Profileでdata skipping・join・shuffleを分析
 
-**何か**：SQLの演算子やI/O、実行時間を観察する道具。**なぜ**：遅い理由を測定せずに設定を変えても、費用だけ増えるため。**仕組み**：スキャン、join、shuffle、spill等を追い、改善後に再計測します。
+**何か**：
+SQLの演算子やI/O、実行時間を観察する道具。
+
+**なぜ**：
+遅い理由を測定せずに設定を変えても、費用だけ増えるため。
+
+**仕組み**：
+- スキャン、join、shuffle、spill等を追います。
+- 改善後に再計測します。
 
 ```sql
 EXPLAIN FORMATTED
@@ -532,7 +684,18 @@ JOIN main.study.products d ON f.product_id = d.product_id;
 <a id="sec-3-1"></a>
 ### 3.1 ★Window関数・join・aggregationによる大規模変換
 
-**何か**：Windowは行を残してグループ内の順序・集計を計算し、GROUP BYは粒度を変え、joinは関係を結びます。**なぜ**：似た出力でも重複・NULL・期間の意味で誤集計するため。**仕組み**：粒度、キー一意性、順序、window frameを先に決めます。
+**何か**：
+Windowは行を残してグループ内の順序・集計を計算し、GROUP BYは粒度を変え、joinは関係を結びます。
+
+**なぜ**：
+似た出力でも重複・NULL・期間の意味で誤集計するため。
+
+**仕組み**：
+- 次を先に決めます。
+  - 粒度
+  - キー一意性
+  - 順序
+  - window frame
 
 ```sql
 SELECT * EXCEPT (rn) FROM (
@@ -554,7 +717,15 @@ SELECT * EXCEPT (rn) FROM (
 <a id="sec-3-2"></a>
 ### 3.2 ★LakeflowとクラシックAuto Loaderで不正データを隔離
 
-**何か**：正常データと不正データを分離し、検証・修復可能にする品質設計。**なぜ**：破棄だけでは原因分析や再処理の要件を満たさないため。**仕組み**：同じ品質規則からvalidフラグを作り、正常・隔離の二系統へ分岐します。
+**何か**：
+正常データと不正データを分離し、検証・修復可能にする品質設計。
+
+**なぜ**：
+破棄だけでは原因分析や再処理の要件を満たさないため。
+
+**仕組み**：
+- 同じ品質規則からvalidフラグを作ります。
+- 正常・隔離の二系統へ分岐します。
 
 ```sql
 SELECT *, coalesce(amount >= 0 AND customer_id IS NOT NULL, false) AS valid
@@ -580,7 +751,14 @@ FROM main.study.raw_orders;
 <a id="sec-4-1"></a>
 #### 4.1 ★system tablesでリソース・費用・監査・ワークロードを観測
 
-**何か**：Databricks運用情報をUC上でクエリ可能にしたテーブル群。**なぜ**：個々の画面やログを集めるだけでは横断分析が難しいため。**仕組み**：billing、compute、access、lakeflow等を適切なキーと時間で関連づけます。
+**何か**：
+Databricks運用情報をUC上でクエリ可能にしたテーブル群。
+
+**なぜ**：
+個々の画面やログを集めるだけでは横断分析が難しいため。
+
+**仕組み**：
+- billing、compute、access、lakeflow等を、適切なキーと時間で関連づけます。
 
 ```sql
 SELECT usage_date, sku_name, usage_unit, SUM(usage_quantity) AS quantity
@@ -599,7 +777,15 @@ GROUP BY usage_date, sku_name, usage_unit;
 <a id="sec-4-2"></a>
 #### 4.2 ★Query Profiler UIとSpark UIでワークロードを監視
 
-**何か**：Query Profileはクエリの演算計画、Spark UIはjob/stage/task等の実行情報。**なぜ**：スキャン過多と一部taskのスキューでは観察すべき粒度が違うため。**仕組み**：時間帯・run・クエリを対応づけ、分布とボトルネックを確認します。
+**何か**：
+Query Profileはクエリの演算計画、Spark UIはjob/stage/task等の実行情報。
+
+**なぜ**：
+スキャン過多と一部taskのスキューでは観察すべき粒度が違うため。
+
+**仕組み**：
+- 時間帯・run・クエリを対応づけます。
+- 分布とボトルネックを確認します。
 
 | 道具 | 向く問い | 代用できないもの |
 |---|---|---|
@@ -617,10 +803,21 @@ FROM main.study.orders GROUP BY customer_id;
 <a id="sec-4-3"></a>
 #### 4.3 ★REST API・CLIでジョブ／パイプラインを監視
 
-**何か**：運用情報をプログラムから取得する公開インターフェース。**なぜ**：人手で画面を見続けずに継続監視するため。**仕組み**：ジョブ定義とrunを区別し、非同期状態を取得、必要なtask結果を判定します。
+**何か**：
+運用情報をプログラムから取得する公開インターフェース。
+
+**なぜ**：
+人手で画面を見続けずに継続監視するため。
+
+**仕組み**：
+- ジョブ定義とrunを区別します。
+- 非同期状態を取得し、必要なtask結果を判定します。
 
 ```bash
 databricks jobs get-run <run-id>
+```
+
+```bash
 databricks pipelines get <pipeline-id>
 ```
 
@@ -629,10 +826,22 @@ databricks pipelines get <pipeline-id>
 <a id="sec-4-4"></a>
 #### 4.4 ★Lakeflow Pipeline event logで健全性と品質を監視
 
-**何か**：パイプラインの更新・flow・品質等のイベント情報。**なぜ**：ジョブが成功しても大量のDROPがあればデータ品質は悪化しているため。**仕組み**：イベントの種類、実行、flow、期待条件のメトリクスを関連づけます。
+**何か**：
+パイプラインの更新・flow・品質等のイベント情報。
+
+**なぜ**：
+ジョブが成功しても大量のDROPがあればデータ品質は悪化しているため。
+
+**仕組み**：
+- 次を関連づけます。
+  - イベントの種類
+  - 実行
+  - flow
+  - 期待条件のメトリクス
+
+pipeline_idと参照権限がある演習環境の例。
 
 ```sql
--- pipeline_idと参照権限がある演習環境の例。
 SELECT timestamp, event_type, details
 FROM event_log('<pipeline-id>')
 ORDER BY timestamp DESC;
@@ -653,7 +862,15 @@ ORDER BY timestamp DESC;
 <a id="sec-4-5"></a>
 #### 4.5 ★SQL Alertsによるデータ品質監視
 
-**何か**：SQL結果を条件評価して通知する機能。**なぜ**：正常終了でも欠損や件数異常を検出する必要があるため。**仕組み**：不正件数や鮮度をクエリにし、評価タイミング・閾値・通知先を設計します。
+**何か**：
+SQL結果を条件評価して通知する機能。
+
+**なぜ**：
+正常終了でも欠損や件数異常を検出する必要があるため。
+
+**仕組み**：
+- 不正件数や鮮度をクエリにします。
+- 評価タイミング・閾値・通知先を設計します。
 
 ```sql
 SELECT count_if(amount < 0 OR amount IS NULL) AS invalid_rows,
@@ -666,7 +883,18 @@ FROM main.study.orders;
 <a id="sec-4-6"></a>
 #### 4.6 ★Lakeflow JobsのUI／Jobs APIで状態・性能の通知を設定
 
-**何か**：ジョブやタスクの開始・成功・失敗・実行時間等に基づく通知。**なぜ**：業務データの条件だけでなく実行障害・遅延を知るため。**仕組み**：job-level/task-level、duration閾値、宛先、retry時の通知条件を分けて設定します。
+**何か**：
+ジョブやタスクの開始・成功・失敗・実行時間等に基づく通知。
+
+**なぜ**：
+業務データの条件だけでなく実行障害・遅延を知るため。
+
+**仕組み**：
+- 次を分けて設定します。
+  - job-level/task-level
+  - duration閾値
+  - 宛先
+  - retry時の通知条件
 
 | 条件 | 設計ポイント |
 |---|---|
@@ -690,7 +918,15 @@ FROM main.study.orders;
 <a id="sec-5-1"></a>
 #### 5.1 ★Workspace ACLと最小権限
 
-**何か**：ジョブ・ノートブック等に対する閲覧・実行・編集等の許可。**なぜ**：データを読めることと本番ジョブを変更できることは異なるため。**仕組み**：グループやサービスプリンシパルへ必要な操作だけ付与し、ジョブ実行主体のデータ権限も確認します。
+**何か**：
+ジョブ・ノートブック等に対する閲覧・実行・編集等の許可。
+
+**なぜ**：
+データを読めることと本番ジョブを変更できることは異なるため。
+
+**仕組み**：
+- グループやサービスプリンシパルへ必要な操作だけ付与します。
+- ジョブ実行主体のデータ権限も確認します。
 
 | 層 | 保護するもの |
 |---|---|
@@ -698,10 +934,17 @@ FROM main.study.orders;
 | UC権限 | catalog/schema/table等 |
 | クラウド側認証 | ストレージや外部サービス |
 
+データ読取り側の最小例。これだけでジョブ編集権限は得ない。
+
 ```sql
--- データ読取り側の最小例。これだけでジョブ編集権限は得ない。
 GRANT USE CATALOG ON CATALOG main TO `study_analysts`;
+```
+
+```sql
 GRANT USE SCHEMA ON SCHEMA main.study TO `study_analysts`;
+```
+
+```sql
 GRANT SELECT ON TABLE main.study.orders TO `study_analysts`;
 ```
 
@@ -710,7 +953,14 @@ GRANT SELECT ON TABLE main.study.orders TO `study_analysts`;
 <a id="sec-5-2"></a>
 #### 5.2 ★行フィルターと列マスク
 
-**何か**：行フィルターは見える行、列マスクは見える列値を制御。**なぜ**：全行の集計は許すがPIIは伏せる等の要件を満たすため。**仕組み**：利用者の属性等に応じる関数・ポリシーをテーブル／列へ適用します。
+**何か**：
+行フィルターは見える行、列マスクは見える列値を制御。
+
+**なぜ**：
+全行の集計は許すがPIIは伏せる等の要件を満たすため。
+
+**仕組み**：
+- 利用者の属性等に応じる関数・ポリシーをテーブル／列へ適用します。
 
 | 要件 | 選択 |
 |---|---|
@@ -718,11 +968,15 @@ GRANT SELECT ON TABLE main.study.orders TO `study_analysts`;
 | 全取引は見せるがemailを伏せる | 列マスク |
 | 複数テーブルにタグで統一制御 | ABACは新試験で明示、対応条件を確認 |
 
+専用演習環境の例。関数と列の型・適用権限を先に確認。
+
 ```sql
--- 専用演習環境の例。関数と列の型・適用権限を先に確認。
 CREATE OR REPLACE FUNCTION main.study.mask_email(s STRING)
 RETURNS STRING
 RETURN CASE WHEN is_account_group_member('pii_readers') THEN s ELSE '***' END;
+```
+
+```sql
 ALTER TABLE main.study.customers ALTER COLUMN email
 SET MASK main.study.mask_email;
 ```
@@ -732,7 +986,14 @@ SET MASK main.study.mask_email;
 <a id="sec-5-3"></a>
 #### 5.3 ★ハッシュ化・トークン化・抑制・一般化
 
-**何か**：識別情報を加工する方法。**なぜ**：分析の有用性を保ちながら個人の識別リスクを下げるため。**仕組み**：用途に応じ、置換・削除・粒度低下等を選びます。
+**何か**：
+識別情報を加工する方法。
+
+**なぜ**：
+分析の有用性を保ちながら個人の識別リスクを下げるため。
+
+**仕組み**：
+- 用途に応じ、置換・削除・粒度低下等を選びます。
 
 | 方法 | 使い方 | 注意 |
 |---|---|---|
@@ -755,7 +1016,14 @@ SELECT sha2(email, 256) AS email_hash FROM main.study.customers;
 <a id="sec-5-4"></a>
 #### 5.4 ★PIIを検出・マスクするバッチ／Streamingパイプライン
 
-**何か**：PIIの所在を把握し、各経路で保護する設計。**なぜ**：silverだけマスクしてもbronze、隔離、ログ等に漏れ得るため。**仕組み**：分類→アクセス制御→マスク→観測を、再処理を含む全経路へ適用します。
+**何か**：
+PIIの所在を把握し、各経路で保護する設計。
+
+**なぜ**：
+silverだけマスクしてもbronze、隔離、ログ等に漏れ得るため。
+
+**仕組み**：
+- 分類→アクセス制御→マスク→観測を、再処理を含む全経路へ適用します。
 
 ```text
 入力 → bronze → 検証・隔離 → silver → gold
@@ -773,13 +1041,28 @@ SELECT sha2(email, 256) AS email_hash FROM main.study.customers;
 <a id="sec-5-5"></a>
 #### 5.5 ★保持ポリシーに準拠したパージ
 
-**何か**：不要な個人データ等を安全に削除するライフサイクル管理。**なぜ**：SQLのDELETEだけでは古いファイルや再取り込み経路が残るため。**仕組み**：対象範囲を洗い出し、論理削除・再導入防止・物理整理・保持・監査を組み合わせます。
+**何か**：
+不要な個人データ等を安全に削除するライフサイクル管理。
+
+**なぜ**：
+SQLのDELETEだけでは古いファイルや再取り込み経路が残るため。
+
+**仕組み**：
+- 対象範囲を洗い出します。
+- 次を組み合わせます。
+  - 論理削除
+  - 再導入防止
+  - 物理整理
+  - 保持
+  - 監査
+
+例示。対象と保持要件を確認した専用環境でのみ実行する。
 
 ```sql
--- 例示。対象と保持要件を確認した専用環境でのみ実行する。
 DELETE FROM main.study.customers WHERE customer_id = 123;
--- 旧ファイル整理は長時間読み取りや保持規則の確認後に検討する。
 ```
+
+旧ファイル整理は長時間読み取りや保持規則の確認後に検討する。
 
 | 操作 | 意味 |
 |---|---|
@@ -799,7 +1082,14 @@ DELETE FROM main.study.customers WHERE customer_id = 123;
 <a id="sec-6-1"></a>
 #### 6.1 ★Spark UI・cluster logs・system tables・Query Profileを使う診断
 
-**何か**：異なる粒度の診断情報を組み合わせる方法。**なぜ**：import例外をshuffle指標で調べても原因は見つからないため。**仕組み**：失敗の段階と実行ID・時刻を揃えて追います。
+**何か**：
+異なる粒度の診断情報を組み合わせる方法。
+
+**なぜ**：
+import例外をshuffle指標で調べても原因は見つからないため。
+
+**仕組み**：
+- 失敗の段階と実行ID・時刻を揃えて追います。
 
 | 症状 | まず確認 |
 |---|---|
@@ -808,8 +1098,9 @@ DELETE FROM main.study.customers WHERE customer_id = 123;
 | SQLの大量スキャン | Query Profile |
 | 長期的な実行・費用増加 | system tables |
 
+driverへ全件collectせず、小さな再現入力で切り分ける。
+
 ```python
-# driverへ全件collectせず、小さな再現入力で切り分ける。
 small = spark.createDataFrame([(1, 10.0)], 'id long, amount double')
 small.explain('formatted')
 ```
@@ -819,7 +1110,15 @@ small.explain('formatted')
 <a id="sec-6-2"></a>
 #### 6.2 ★失敗runの修復とパラメーターoverride
 
-**何か**：原因修正後、必要なタスクを選んで実行を回復する仕組み。**なぜ**：成功した高コストな上流まで毎回再実行すると副作用と費用が増えるため。**仕組み**：repair対象・後続依存・再処理範囲のパラメーターを確認し、既存出力との整合を保ちます。
+**何か**：
+原因修正後、必要なタスクを選んで実行を回復する仕組み。
+
+**なぜ**：
+成功した高コストな上流まで毎回再実行すると副作用と費用が増えるため。
+
+**仕組み**：
+- repair対象・後続依存・再処理範囲のパラメーターを確認します。
+- 既存出力との整合を保ちます。
 
 ```text
 A成功 → B失敗 → C未実行
@@ -832,7 +1131,15 @@ A成功 → B失敗 → C未実行
 <a id="sec-6-3"></a>
 #### 6.3 ★Pipeline event logとSpark UIでLakeflow／Sparkをデバッグ
 
-**何か**：flowの失敗理由と分散実行のボトルネックを結びつける調査。**なぜ**：品質ルール違反とshuffleのメモリ不足では修正が異なるため。**仕組み**：event logで対象flow・期待条件・エラーを絞り、必要ならSpark UIや入力サンプルで確認します。
+**何か**：
+flowの失敗理由と分散実行のボトルネックを結びつける調査。
+
+**なぜ**：
+品質ルール違反とshuffleのメモリ不足では修正が異なるため。
+
+**仕組み**：
+- event logで対象flow・期待条件・エラーを絞ります。
+- 必要ならSpark UIや入力サンプルで確認します。
 
 ```sql
 SELECT timestamp, event_type, details
@@ -851,11 +1158,31 @@ CIは変更を検証する工程、CDは検証した成果物を環境へ配備�
 <a id="sec-6-4"></a>
 #### 6.4 ★Declarative Automation Bundlesでリソースをbuild/deploy
 
-**何か**：ジョブ等のリソースと環境差を宣言する仕組み。**なぜ**：UIでの手作業の差を減らし、同じ定義を昇格するため。**仕組み**：`databricks.yml`、resources、targetsをソース管理し、検証・配備・実行を分離します。
+**何か**：
+ジョブ等のリソースと環境差を宣言する仕組み。
+
+**なぜ**：
+UIでの手作業の差を減らし、同じ定義を昇格するため。
+
+**仕組み**：
+- `databricks.yml`、resources、targetsをソース管理します。
+- 検証・配備・実行を分離します。
+
+検証します。
 
 ```bash
 databricks bundle validate -t dev
+```
+
+配備します。
+
+```bash
 databricks bundle deploy -t dev
+```
+
+実行します。
+
+```bash
 databricks bundle run -t dev <resource-key>
 ```
 
@@ -870,7 +1197,15 @@ databricks bundle run -t dev <resource-key>
 <a id="sec-6-5"></a>
 #### 6.5 ★Git folders（旧Repos）によるGitベースCI/CD
 
-**何か**：コード変更を履歴・レビュー・配備へつなげる運用。**なぜ**：本番UI上の手動修正とGitが乖離すると次の配備で消えるため。**仕組み**：特定コミットやタグをテストし、同じソースを環境別設定で昇格します。
+**何か**：
+コード変更を履歴・レビュー・配備へつなげる運用。
+
+**なぜ**：
+本番UI上の手動修正とGitが乖離すると次の配備で消えるため。
+
+**仕組み**：
+- 特定コミットやタグをテストします。
+- 同じソースを環境別設定で昇格します。
 
 ```text
 変更 → PR/レビュー → 単体・統合テスト → Bundle検証
@@ -884,7 +1219,16 @@ databricks bundle run -t dev <resource-key>
 <a id="sec-7-1"></a>
 ### 7.1 ★メッセージバス／クラウドから各種フォーマットを取り込む
 
-**何か**：入力源とフォーマットに対応する読取り方式を選ぶ設計。**なぜ**：ファイルとメッセージバスでは進捗・認証・スキーマの扱いが違うため。**仕組み**：ソースコネクタで取り込み、フォーマットのreaderで解釈、状態と救済を管理します。
+**何か**：
+入力源とフォーマットに対応する読取り方式を選ぶ設計。
+
+**なぜ**：
+ファイルとメッセージバスでは進捗・認証・スキーマの扱いが違うため。
+
+**仕組み**：
+- ソースコネクタで取り込みます。
+- フォーマットのreaderで解釈します。
+- 状態と救済を管理します。
 
 | 現行Outlineの形式 | 読み方の軸 |
 |---|---|
@@ -895,8 +1239,12 @@ databricks bundle run -t dev <resource-key>
 
 ```python
 parquet_df = spark.read.format('parquet').load(parquet_path)
-# Kafkaをファイルパスとして読むのではなく、対応sourceを使う。
-# 認証情報等の必要設定は環境に応じて別途指定する。
+```
+
+Kafkaをファイルパスとして読むのではなく、対応sourceを使う。
+認証情報等の必要設定は環境に応じて別途指定する。
+
+```python
 kafka_df = (spark.readStream.format('kafka')
             .option('kafka.bootstrap.servers', broker)
             .option('subscribe', topic).load())
@@ -907,13 +1255,27 @@ kafka_df = (spark.readStream.format('kafka')
 <a id="sec-7-2"></a>
 ### 7.2 ★DeltaでバッチとStreamingの追記専用パイプラインを作る
 
-**何か**：履歴を上書きせず、新規データをDeltaへ足すパターン。**なぜ**：同じ保存層からバッチ分析と増分処理を接続しやすくするため。**仕組み**：追記の契約、schema、checkpointと再実行時の重複防止を合わせます。
+**何か**：
+履歴を上書きせず、新規データをDeltaへ足すパターン。
+
+**なぜ**：
+同じ保存層からバッチ分析と増分処理を接続しやすくするため。
+
+**仕組み**：
+- 次を合わせます。
+  - 追記の契約
+  - schema
+  - checkpointと再実行時の重複防止
 
 ```python
 batch_df.write.format('delta').mode('append').saveAsTable('main.study.events')
-stream_df = spark.readStream.table('main.study.events')
-# start()する時はクエリ固有の永続checkpointとsinkを指定する。
 ```
+
+```python
+stream_df = spark.readStream.table('main.study.events')
+```
+
+start()する時はクエリ固有の永続checkpointとsinkを指定する。
 
 | 上流の契約 | 下流の設計 |
 |---|---|
@@ -927,7 +1289,15 @@ stream_df = spark.readStream.table('main.study.events')
 <a id="sec-8-1"></a>
 ### 8.1 ★説明・タグ等のメタデータで発見性を高める
 
-**何か**：データの意味・責任者・分類をカタログへ記録すること。**なぜ**：列名だけでは正しい粒度や使い方がわからず誤利用されるため。**仕組み**：コメントで意味を説明し、タグで分類・検索を一貫させます。
+**何か**：
+データの意味・責任者・分類をカタログへ記録すること。
+
+**なぜ**：
+列名だけでは正しい粒度や使い方がわからず誤利用されるため。
+
+**仕組み**：
+- コメントで意味を説明します。
+- タグで分類・検索を一貫させます。
 
 ```sql
 COMMENT ON TABLE main.study.orders IS '注文単位。返品は別レコード。責任部署は営業分析。';
@@ -944,10 +1314,18 @@ COMMENT ON TABLE main.study.orders IS '注文単位。返品は別レコード�
 <a id="sec-8-2"></a>
 ### 8.2 ★Unity Catalogの権限継承モデル
 
-**何か**：catalog/schemaで付与した適用可能な権限が配下へ及ぶ仕組み。**なぜ**：大量の現在・将来のオブジェクトを個別付与せず管理するため。**仕組み**：どの親やグループから権限を得ているかを評価します。
+**何か**：
+catalog/schemaで付与した適用可能な権限が配下へ及ぶ仕組み。
+
+**なぜ**：
+大量の現在・将来のオブジェクトを個別付与せず管理するため。
+
+**仕組み**：
+- どの親やグループから権限を得ているかを評価します。
+
+広い範囲へ付与する例。最小権限として妥当か先に評価。
 
 ```sql
--- 広い範囲へ付与する例。最小権限として妥当か先に評価。
 GRANT SELECT ON SCHEMA main.study TO `study_analysts`;
 ```
 
@@ -964,7 +1342,20 @@ GRANT SELECT ON SCHEMA main.study TO `study_analysts`;
 <a id="sec-9-1"></a>
 ### 9.1 ★大規模データ向けのスケーラブルなDeltaモデル
 
-**何か**：正しい業務粒度と効率的な保存・更新を両立するモデル。**なぜ**：高速な誤集計も、正しいが運用不能な表も本番要件を満たさないため。**仕組み**：一行の意味、キー、履歴、更新方式、配置、ファイル粒度を分けて決めます。
+**何か**：
+正しい業務粒度と効率的な保存・更新を両立するモデル。
+
+**なぜ**：
+高速な誤集計も、正しいが運用不能な表も本番要件を満たさないため。
+
+**仕組み**：
+- 次を分けて決めます。
+  - 一行の意味
+  - キー
+  - 履歴
+  - 更新方式
+  - 配置
+  - ファイル粒度
 
 ```sql
 CREATE TABLE main.study.sales_lines (
@@ -983,7 +1374,14 @@ CREATE TABLE main.study.sales_lines (
 <a id="sec-9-2"></a>
 ### 9.2 ★Liquid Clusteringでレイアウト判断を簡素化
 
-**何か**：クラスタリングキーに基づき検索に適した配置を維持する方式。**なぜ**：静的なpartition設計がデータの増加や検索の変化へ追随しにくいため。**仕組み**：利用パターンに応じたキーと最適化を選びます。
+**何か**：
+クラスタリングキーに基づき検索に適した配置を維持する方式。
+
+**なぜ**：
+静的なpartition設計がデータの増加や検索の変化へ追随しにくいため。
+
+**仕組み**：
+- 利用パターンに応じたキーと最適化を選びます。
 
 ```sql
 CREATE TABLE main.study.clicks (
@@ -996,7 +1394,18 @@ CREATE TABLE main.study.clicks (
 <a id="sec-9-3"></a>
 ### 9.3 ★Liquidとpartitioning／ZORDERを比較
 
-**何か**：物理的にデータをまとめる異なる方式。**なぜ**：誤ったpartitioningは小ファイル・偏りを増やすため。**仕組み**：表サイズ、検索列、カーディナリティ、運用工数で選びます。
+**何か**：
+物理的にデータをまとめる異なる方式。
+
+**なぜ**：
+誤ったpartitioningは小ファイル・偏りを増やすため。
+
+**仕組み**：
+- 次で選びます。
+  - 表サイズ
+  - 検索列
+  - カーディナリティ
+  - 運用工数
 
 | 方法 | 適する条件の考え方 | 罠 |
 |---|---|---|
@@ -1004,8 +1413,9 @@ CREATE TABLE main.study.clicks (
 | ZORDER | 非LiquidのDeltaで検索列の配置 | Liquidと同じ表へ重ねない |
 | Liquid | 変化するアクセスや配置の柔軟性 | 不要なjoin・全件collectまで解消はしない |
 
+非Liquidの既存Deltaで検討する例。Liquid表には適用しない。
+
 ```sql
--- 非Liquidの既存Deltaで検討する例。Liquid表には適用しない。
 OPTIMIZE main.study.legacy_events ZORDER BY (customer_id);
 ```
 
@@ -1014,7 +1424,15 @@ OPTIMIZE main.study.legacy_events ZORDER BY (customer_id);
 <a id="sec-9-4"></a>
 ### 9.4 ★分析向けディメンショナルモデル
 
-**何か**：測定イベントのfactと、分析軸のdimensionを分けたモデル。**なぜ**：売上等を共通の粒度・属性・履歴で解釈するため。**仕組み**：キーと履歴期間を定義し、factが正しいdimensionの版へ対応するよう結合します。
+**何か**：
+測定イベントのfactと、分析軸のdimensionを分けたモデル。
+
+**なぜ**：
+売上等を共通の粒度・属性・履歴で解釈するため。
+
+**仕組み**：
+- キーと履歴期間を定義します。
+- factが正しいdimensionの版へ対応するよう結合します。
 
 ```sql
 SELECT f.order_id, d.segment, f.amount
@@ -1037,7 +1455,15 @@ AND (f.sold_at < d.valid_to OR d.valid_to IS NULL);
 <a id="sec-10-1"></a>
 ### 10.1 ★Delta SharingのD2Dとオープン共有D2O
 
-**何か**：管理下のデータを受信者へ安全に提供する仕組み。**なぜ**：CSVの手配布や管理者ログイン共有では制御・鮮度を維持しにくいため。**仕組み**：shareへ対象を追加し、受信者の環境に合う認証・参照方式を選びます。
+**何か**：
+管理下のデータを受信者へ安全に提供する仕組み。
+
+**なぜ**：
+CSVの手配布や管理者ログイン共有では制御・鮮度を維持しにくいため。
+
+**仕組み**：
+- shareへ対象を追加します。
+- 受信者の環境に合う認証・参照方式を選びます。
 
 | 方式 | 受信側 |
 |---|---|
@@ -1053,10 +1479,19 @@ provider → share（許可した対象のみ）→ recipient
 <a id="sec-10-2"></a>
 ### 10.2 ★適切なガバナンスを持つLakehouse Federation
 
-**何か**：外部システム上のデータをUC経由で問い合わせる仕組み。**なぜ**：全面コピーを避けつつ統制した参照が必要な場合があるため。**仕組み**：connectionとforeign catalogを用い、接続資格情報・外部権限・UC権限を整合させます。
+**何か**：
+外部システム上のデータをUC経由で問い合わせる仕組み。
+
+**なぜ**：
+全面コピーを避けつつ統制した参照が必要な場合があるため。
+
+**仕組み**：
+- connectionとforeign catalogを用います。
+- 接続資格情報・外部権限・UC権限を整合させます。
+
+管理者が接続とforeign catalogを設定済みの例。
 
 ```sql
--- 管理者が接続とforeign catalogを設定済みの例。
 SELECT * FROM external_sales.public.orders LIMIT 10;
 ```
 
@@ -1071,7 +1506,15 @@ SELECT * FROM external_sales.public.orders LIMIT 10;
 <a id="sec-10-3"></a>
 ### 10.3 ★任意のコンピューティング基盤へのライブデータ共有
 
-**何か**：受信者の利用基盤に合う共有方式で、許可したデータを参照させる設計。**なぜ**：毎日の独立コピー配布では鮮度・更新・権限変更が追いにくいため。**仕組み**：対応する共有クライアントを使い、鮮度とアクセスのライフサイクルを管理します。
+**何か**：
+受信者の利用基盤に合う共有方式で、許可したデータを参照させる設計。
+
+**なぜ**：
+毎日の独立コピー配布では鮮度・更新・権限変更が追いにくいため。
+
+**仕組み**：
+- 対応する共有クライアントを使います。
+- 鮮度とアクセスのライフサイクルを管理します。
 
 | 要件 | 候補 |
 |---|---|
