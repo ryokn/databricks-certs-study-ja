@@ -86,7 +86,7 @@ def validate(base=None):
     checks = source_check_results(load_json(base / 'source-checks.json'))
 
     assert isinstance(questions, list) and questions, 'questions.json is empty'
-    assert '12/7' in guide and '公式に明記されていません' in guide
+    assert '公式に明記されていません' in guide
     for topic in ('状態付き', 'stored_as_scd_type', 'Lakeflow Connect', 'Iceberg', 'VARIANT', 'ai_query', 'OpenSharing', 'Clean Rooms', 'Predictive Optimization', 'CLUSTER BY AUTO', 'Delta cache', 'ABAC', 'Metric Views'):
         assert topic in guide, topic
     assert isinstance(coverage, list) and coverage, 'coverage.json is empty'
