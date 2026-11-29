@@ -86,7 +86,28 @@ def validate(base=None):
     checks = source_check_results(load_json(base / 'source-checks.json'))
 
     assert isinstance(questions, list) and questions, 'questions.json is empty'
-    assert '公式に明記されていません' in guide
+    ja_guide_2026_11 = (
+        'https://www.databricks.com/jp/sites/default/files/2026-11/'
+        'Databricks-Certified-Data-Engineer-Professional-Exam-Guide-Oct-2026_JA.pdf'
+    )
+    assert ja_guide_2026_11 in guide, '2026-11 JA exam guide URL is missing'
+    # JA 2026-11-20 and EN 2026-10-09: nine domains, weights already total 100%.
+    official_outline = (
+        ('Python および SQL を使用したデータ処理コードの開発', '23%'),
+        ('データ取り込みと取得', '12%'),
+        ('データ操作', '12%'),
+        ('モニタリングとアラート', '10%'),
+        ('コスト・パフォーマンス最適化', '15%'),
+        ('データセキュリティとコンプライアンスの確保', '8%'),
+        ('データガバナンス', '5%'),
+        ('デバッグとデプロイ', '10%'),
+        ('データモデリング', '5%'),
+    )
+    for name, weight in official_outline:
+        assert name in guide, name
+        assert weight in guide, weight
+    assert '100%' in guide, 'official weights must be shown as totaling 100%'
+    assert sum(int(weight.rstrip('%')) for _, weight in official_outline) == 100
     for topic in ('状態付き', 'stored_as_scd_type', 'Lakeflow Connect', 'Iceberg', 'VARIANT', 'ai_query', 'OpenSharing', 'Clean Rooms', 'Predictive Optimization', 'CLUSTER BY AUTO', 'Delta cache', 'ABAC', 'Metric Views'):
         assert topic in guide, topic
     assert isinstance(coverage, list) and coverage, 'coverage.json is empty'
@@ -165,3 +186,12 @@ def validate(base=None):
     assert '### 追加の演習問題（外部リソース）' in guide
     assert '要確認' in guide
     return questions, domains, coverage
+
+
+if __name__ == '__main__':
+    questions, domains, coverage = validate()
+    print(
+        f'OK {len(questions)} original questions; '
+        f'{len(coverage)} coverage rows; '
+        f'{len(domains)} mock-exam domains'
+    )
