@@ -6,7 +6,7 @@
 
 - 主出典は [日本語公式Exam Guide（試験公開・ガイド更新 2026-11-20）](https://www.databricks.com/jp/sites/default/files/2026-11/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-Oct-2026_JA.pdf)。採点対象60問、120分。提供言語は英語、日本語、ブラジルポルトガル語（pt-BR）、韓国語。推奨経験は、出題範囲のタスクで1年以上。
 - 副次の出典は [英語公式Exam Guide（2026-10-09）](https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-9-Oct-2026.pdf)。同じ9区分、60問、120分。提供言語の欄は英語のみ。推奨経験は1年。日本語で受けるときの言語判断には使いません。
-- 日本語・英語の認定ページ（2026-11-30時点）は、評価欄が60問・120分である一方、配点表は旧10区分のままです。評価欄の推奨経験に「1年」はなく、FAQは全認定共通の6か月に触れます。日本語FAQの「90分」は、Associateとの比較が崩れた文の中にあり、Professionalの評価欄は120分です。ページとPDFの差は学習ガイド0章に並べています。
+- 日本語・英語の認定ページ（2026-11-30時点）は、評価欄が60問・120分である一方、配点表は旧10区分のままです。評価欄の推奨経験に「1年」はなく、FAQは全認定共通の6か月に触れます。日本語FAQの「90分」は、Associateとの比較が崩れた文の中にあり、Professionalの評価欄は120分です。ページとPDFの差は学習ガイド0章に並べ、FAQの59問や採点対象外の上限など、まだ数字が揃わない点は要確認としています。
 - 切り替え前の日本語PDFは、今の主出典ではありません。共有10%とモデリング7%で合計106%になっていたこと、新しい試験の言語を英語のみとしていたことは、その版の記述です。
 - 旧10区分の模試は `databricks-de-professional-mock-exam.html`（60問）のままです。9区分の難問ドリルは `databricks-de-professional-hard-new-domains.html`（6セット×10問）です。旧10区分の模試ファイルは、この9区分への組み替えでは変えていません。
 
