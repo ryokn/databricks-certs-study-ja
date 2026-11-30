@@ -1,7 +1,7 @@
 'use strict';
 const QUESTIONS = __QUESTIONS__;
 const DOMAINS = __DOMAINS__;
-const STORAGE_KEY = 'dep-study-ja-hard-new-domains-20261130-v1';
+const STORAGE_KEY = 'dep-study-ja-hard-new-domains-20261130-v2';
 const LEGACY_STORAGE_KEYS = [];
 function freshState(){ return {version:1, answers:{}, graded:{}}; }
 function normalizeState(raw){
