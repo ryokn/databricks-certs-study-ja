@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- build/build_guide.py が生成する。直接編集せず、Markdown かテンプレートを直して再生成する。 -->
+<title>__TITLE__</title>
+<style>
+:root{
+  --ink:#16232b;--muted:#566873;--line:#d8e0e4;--bg:#f2f5f6;--paper:#fff;--brand:#10454f;--soft:#e7eff1;
+  --new:#a8134f;--new-bg:#fcebf2;--chg:#4a3ab0;--chg-bg:#edebfb;--out:#55636b;--out-bg:#eceff1;
+  --side:300px;color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;overflow-wrap:anywhere}
+a{color:#0b5f8a;text-underline-offset:3px}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+[id]{scroll-margin-top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.4;margin:0 0 .5rem;color:var(--brand)}
+h2{font-size:1.45rem;line-height:1.45;margin:0 0 .75rem}
+h3{font-size:1.18rem;line-height:1.5;margin:0 0 .6rem}
+h4{font-size:1.05rem;line-height:1.55;margin:0 0 .5rem}
+p{margin:.6rem 0}
+ul,ol{padding-left:1.4em;margin:.5rem 0}
+main{max-width:920px;margin:0 auto;padding:28px 32px 80px}
+.panel,.chapter,.review{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:24px;margin-top:24px}
+
+/* 固定目次 */
+#toc{position:fixed;inset:0 auto 0 0;width:var(--side);overflow:auto;background:var(--brand);color:#fff;font-size:.86rem;line-height:1.5;z-index:10}
+#toc summary{display:none}
+#toc nav{padding:14px 10px 30px}
+#toc a{color:inherit;text-decoration:none}
+#toc a:hover{background:#ffffff1f}
+#toc ol,#toc ul{list-style:none;padding:0;margin:0}
+.top-links{border-bottom:1px solid #ffffff40;padding-bottom:8px!important;margin-bottom:8px!important}
+.top-links a{display:block;padding:3px 8px;border-radius:5px}
+#toc ol.chapters>li>a{display:grid;grid-template-columns:1.7em 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:6px}
+#toc ol.chapters b{background:#ffffff24;border-radius:4px;text-align:center}
+#toc small{display:block;color:#bcd6dc;font-size:.76rem}
+#toc li.on>a{background:#fff;color:var(--ink)}
+#toc li.on>a b{background:var(--brand);color:#fff}
+#toc li.on>a small{color:var(--muted)}
+#toc li ul{display:none;margin:2px 0 6px 2.2em;border-left:1px solid #ffffff40}
+#toc li.on ul{display:block}
+#toc li li a{display:block;padding:2px 8px;font-size:.78rem;color:#dcebee}
+.dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;max-width:44px}
+#toc i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff8fbd;flex:none}
+#toc i.chg{background:#c3b8ff;border-radius:1px}
+#toc i.out{background:transparent;border:2px solid #cfdadd}
+#toc li li i{margin-left:5px}
+.nav-note{font-size:.75rem;color:#bcd6dc;padding:0 8px}
+.nav-note i{margin:0 3px 0 8px}
+@media (min-width:1000px){body{padding-left:var(--side)}}
+@media (max-width:999px){
+  body{padding-top:48px}
+  [id]{scroll-margin-top:60px}
+  #toc{inset:0 0 auto 0;width:auto;max-height:100vh;max-height:100dvh}
+  #toc summary{display:block;position:sticky;top:0;background:var(--brand);padding:12px 16px;font-weight:700;cursor:pointer;z-index:1}
+  main{padding:16px 12px 60px}
+  .panel,.chapter,.review{padding:16px 14px;margin-top:16px}
+}
+
+/* 冒頭 */
+.lead{color:var(--muted);margin:0}
+.about summary,.updates summary{cursor:pointer}
+.strip{display:flex;gap:3px;margin:20px 0 4px}
+.strip a{flex:1 1 0;min-width:0;background:var(--brand);color:#fff;text-decoration:none;text-align:center;padding:10px 0;line-height:1.3}
+.strip a:nth-child(even){background:#1d6a76}
+.strip a:first-child{border-radius:8px 0 0 8px}.strip a:last-child{border-radius:0 8px 8px 0}
+.strip b{display:block;font-size:1.25rem}
+.strip small{font-size:.72rem;display:block;white-space:nowrap}
+@media (max-width:560px){.strip{gap:2px}.strip small{font-size:.6rem;letter-spacing:-.02em}}
+.caption{font-size:.82rem;color:var(--muted);margin:.25rem 0}
+
+/* 更新の印（色に加えて文字と線種で区別する） */
+.badge{display:inline-block;font-size:.74rem;font-weight:700;line-height:1.5;padding:1px 8px;border-radius:4px;border:1.5px solid;margin:0 6px 4px 0;vertical-align:middle}
+.badge.new{color:var(--new);background:var(--new-bg);border-color:var(--new)}
+.badge.chg{color:var(--chg);background:var(--chg-bg);border-color:var(--chg)}
+.badge.out{color:var(--out);background:var(--out-bg);border-color:var(--out);border-style:dashed}
+.legend{list-style:none;padding:0;font-size:.86rem}
+.updates details{border-top:1px solid var(--line);padding:10px 0}
+.updates summary b{margin-right:10px}
+.updates ul{list-style:none;padding:0}
+.updates li{display:grid;grid-template-columns:5em 1fr;gap:6px;margin:8px 0}
+.updates li>.badge{justify-self:start;align-self:start;margin-top:4px}
+.updates li p{margin:0;font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* 章の一覧カード */
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.cards a{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto 1fr auto;height:100%;border:1px solid var(--line);border-radius:8px;padding:12px;color:inherit;text-decoration:none;line-height:1.65}
+.cards a:hover{border-color:var(--brand);background:#f7fafb}
+.cards h3,.cards .bar,.cards p,.cards .tags{grid-column:1/-1}
+.cards h3{font-size:.98rem;margin:4px 0}
+.cards p{font-size:.84rem;color:var(--muted);margin:6px 0}
+.cards .bar{height:6px;background:var(--soft);border-radius:3px}
+.cards .bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.chno{font-weight:700;color:var(--brand);font-size:.85rem}
+.hours{font-size:.82rem;background:var(--soft);border-radius:4px;padding:0 8px}
+.none{font-size:.75rem;color:var(--muted)}
+
+/* 対応図 */
+.map{max-width:640px;margin:0 auto}
+.map svg{width:100%;height:auto;display:block;font-size:12.5px}
+.map text{fill:var(--ink)}
+.map .head{font-weight:700;fill:var(--brand)}
+.map .sub{font-size:11px;fill:var(--muted)}
+.map rect{fill:#fff;stroke:#8aa0a9}
+.map .new-box rect{fill:var(--soft);stroke:var(--brand)}
+.map a:hover rect{stroke-width:2.5}
+.map path{fill:none;stroke-width:2.5}
+.map path.keep{stroke:#9aaeb6}.map path.base{stroke:var(--brand);stroke-width:4}
+.map path.chg{stroke:var(--chg);stroke-width:4}.map path.move{stroke:#c25e00;stroke-width:3;stroke-dasharray:6 3}
+.map g.base rect{stroke:var(--brand);stroke-width:2}.map g.chg rect{stroke:var(--chg);stroke-width:2}.map g.move rect{stroke:#c25e00;stroke-width:2}
+
+/* 本文 */
+.chapter>header{border-bottom:3px solid var(--brand);padding-bottom:12px;margin-bottom:16px}
+.chapter h2 .chno{display:block;font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.meta span{background:var(--soft);border-radius:5px;padding:2px 10px;font-size:.86rem}
+.changes{margin-top:14px;font-size:.88rem}
+.changes ul{list-style:none;padding:0;margin:6px 0 0}
+.changes li{display:flex;align-items:baseline}
+.changes .badge{flex:none}
+.sec{margin-top:28px}
+.sec.l3{border-top:1px solid var(--line);padding-top:20px}
+.sec.u-new,.sec.u-chg,.sec.u-out{border-left:5px solid;padding-left:14px}
+.sec.u-new{border-left-color:var(--new)}
+.sec.u-chg{border-left-color:var(--chg)}
+.sec.u-out{border-left:5px dashed var(--out)}
+.marks{margin:0 0 .5rem}
+.no{display:inline-block;background:var(--soft);color:var(--brand);border-radius:4px;padding:0 7px;font-size:.85em;margin-right:4px}
+.no small{font-size:.7em;font-weight:400;margin-right:2px}
+.field{display:grid;grid-template-columns:5.8em 1fr;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line)}
+.field>b{color:var(--brand);font-size:.85rem;padding-top:2px}
+.field p,.field ul{margin:0}
+.field.trap{background:#fdf5d8;border:0;border-radius:6px;padding:10px;margin:10px 0}
+.field.trap>b{color:#6f5200}
+@media (max-width:560px){.field{grid-template-columns:1fr;gap:0}}
+blockquote{margin:.8rem 0;padding:6px 14px;background:var(--out-bg);border-radius:6px;font-size:.92rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#ecf1f3;border-radius:3px;padding:1px 4px}
+pre{background:#10262e;color:#e8f1f3;border-radius:8px;padding:12px 14px;overflow:auto;line-height:1.6;overflow-wrap:normal}
+pre code{background:none;padding:0}
+.table{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.65}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.num{text-align:right;white-space:nowrap}
+td code{overflow-wrap:anywhere}
+@media (max-width:640px){
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody,tr{display:block}
+  tr{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+  td{display:grid;grid-template-columns:6.5em 1fr;gap:8px;border:0;border-bottom:1px solid #edf1f2;text-align:left!important;white-space:normal}
+  td::before{content:attr(data-label);color:var(--muted);font-size:.76rem;font-weight:700}
+  td>div{min-width:0}
+}
+
+/* 流れと役割の図 */
+figure{margin:1rem 0}
+.flow{background:var(--soft);border-radius:8px;padding:12px 14px}
+.flow p{margin:.3rem 0;font-size:.88rem;font-weight:700}
+.flow ol{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;padding:0}
+.flow li{position:relative;background:#fff;border:1.5px solid var(--brand);border-radius:6px;padding:5px 11px;font-size:.88rem;line-height:1.5}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:50%;translate:0 -50%;color:var(--brand);font-weight:700}
+.flow li.bad{border-color:var(--new);background:var(--new-bg)}
+.flow li.idle{border-style:dashed;border-color:var(--out)}
+@media (max-width:640px){
+  .flow ol{flex-direction:column;align-items:stretch;gap:24px}
+  .flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-23px;translate:-50% 0}
+}
+.roles figcaption{font-weight:700;color:var(--brand)}
+.roles ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;list-style:none;padding:0}
+.roles li{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:6px;padding:10px;font-size:.88rem;line-height:1.6}
+.roles small{color:var(--muted)}
+
+li.check{list-style:none;margin-left:-1.4em}
+li.check label{display:flex;gap:10px;padding:5px 0;cursor:pointer}
+li.check input{width:1.15rem;height:1.15rem;margin-top:5px;flex:none;accent-color:var(--brand)}
+li.check input:checked+span{color:var(--muted)}
+</style>
+<noscript><style>@media (max-width:999px){body{padding-top:0}#toc{position:static}}</style></noscript>
+</head>
+<body>
+<details id="toc" open>
+<summary>目次を開く／閉じる</summary>
+<nav aria-label="目次">
+<ul class="top-links">
+<li><a href="#updates">更新箇所の一覧（__COUNT__件）</a></li>
+<li><a href="#ch-list">章立て一覧</a></li>
+<li><a href="#map">旧10区分と新9区分の対応図</a></li>
+<li><a href="#ch-review">直近1週間の総復習</a></li>
+</ul>
+<ol class="chapters">__NAV__</ol>
+<p class="nav-note">時間は章ごとの学習時間の目安で、合計は約__TOTAL__時間。公式の所要時間ではありません。</p>
+<p class="nav-note">印:<i></i>追記<i class="chg"></i>変更<i class="out"></i>対象外</p>
+</nav>
+</details>
+<script>
+(() => {
+  const toc = document.getElementById('toc');
+  const wide = matchMedia('(min-width:1000px)');
+  const sync = () => { toc.open = wide.matches; };
+  sync();
+  wide.addEventListener('change', sync);
+  toc.addEventListener('click', e => { if (!wide.matches && e.target.closest('a')) toc.open = false; });
+})();
+</script>
+<main>
+<header>
+<h1>__TITLE__</h1>
+<p class="lead">__LEAD__</p>
+<details class="about"><summary>このガイドについて（出典と関連ファイル）</summary>__ABOUT__</details>
+<nav class="strip" aria-label="9区分の配点（幅は配点に比例）">__STRIP__</nav>
+<p class="caption">数字は章番号、幅は配点に比例します。押すとその章へ移動します。</p>
+</header>
+
+<section class="panel updates" id="updates">
+<h2>更新箇所の一覧（2026-11-20版ガイド）</h2>
+<p>全__COUNT__件。__COUNTS__</p>
+__LEGEND__
+<p class="caption">分類はこのHTML版で付けたものです。各行の説明は本文からの引用です。</p>
+__UPDATES__
+</section>
+
+<section class="panel" id="ch-list">
+<h2>章立て一覧</h2>
+__NOTES__
+<ol class="cards">__CARDS__</ol>
+</section>
+
+<section class="panel" id="map">
+<h2>旧10区分と新9区分の対応図</h2>
+<figure class="map">__MAP__</figure>
+<p class="caption">線の種類: 灰色は引き継ぎ、濃い緑は土台、紫は改称、橙の破線は統合と分割です。表は<a href="#sec-0-4">0.4 旧10区分から今の9区分へ</a>にあります。</p>
+</section>
+
+<div class="review">__REVIEW__</div>
+
+__BODY__
+</main>
+<script>
+(() => {
+  // 目次で、いま読んでいる章を示す。
+  const chapters = [...document.querySelectorAll('article[data-ch]')];
+  const items = [...document.querySelectorAll('#toc li[data-ch]')];
+  const toc = document.getElementById('toc');
+  let current;
+  const mark = () => {
+    const line = innerHeight * 0.3;
+    const chapter = chapters.filter(a => a.getBoundingClientRect().top < line).pop();
+    const id = chapter && chapter.dataset.ch;
+    if (id === current) return;
+    current = id;
+    items.forEach(li => {
+      const on = li.dataset.ch === id;
+      li.classList.toggle('on', on);
+      if (on) {
+        li.firstElementChild.setAttribute('aria-current', 'location');
+        toc.scrollTop = Math.max(0, li.offsetTop - 80);
+      } else {
+        li.firstElementChild.removeAttribute('aria-current');
+      }
+    });
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+
+  // 総復習のチェックは、このブラウザに保存する。保存できない環境では画面上だけで動く。
+  const key = 'dep-study-guide-checks';
+  const boxes = [...document.querySelectorAll('input[data-check]')];
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '[]');
+    boxes.forEach(box => { box.checked = saved.includes(box.dataset.check); });
+  } catch (error) {
+    console.warn('チェックの読み込みに失敗しました', error);
+  }
+  addEventListener('change', () => {
+    try {
+      localStorage.setItem(key, JSON.stringify(boxes.filter(b => b.checked).map(b => b.dataset.check)));
+    } catch (error) {
+      console.warn('チェックを保存できません', error);
+    }
+  });
+})();
+</script>
+</body>
+</html>
