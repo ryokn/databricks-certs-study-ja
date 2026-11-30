@@ -1,0 +1,47 @@
+{
+  "code": {
+    "name": "PythonおよびSQLを使用したデータ処理コードの開発",
+    "section": 1,
+    "weight": 23
+  },
+  "ingestion": {
+    "name": "データ取り込みと取得",
+    "section": 2,
+    "weight": 12
+  },
+  "transform": {
+    "name": "データ操作",
+    "section": 3,
+    "weight": 12
+  },
+  "monitor": {
+    "name": "モニタリングとアラート",
+    "section": 4,
+    "weight": 10
+  },
+  "performance": {
+    "name": "コスト・パフォーマンス最適化",
+    "section": 5,
+    "weight": 15
+  },
+  "security": {
+    "name": "データセキュリティとコンプライアンスの確保",
+    "section": 6,
+    "weight": 8
+  },
+  "governance": {
+    "name": "データガバナンス",
+    "section": 7,
+    "weight": 5
+  },
+  "deploy": {
+    "name": "デバッグとデプロイ",
+    "section": 8,
+    "weight": 10
+  },
+  "model": {
+    "name": "データモデリング",
+    "section": 9,
+    "weight": 5
+  }
+}
