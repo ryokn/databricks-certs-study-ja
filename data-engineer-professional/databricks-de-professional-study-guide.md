@@ -2,7 +2,7 @@
 
 確認日：2026-11-30（JST）。非公式の学習教材です。合格は保証しません。実際の試験問題の再現でもありません。
 
-本文は、2026-11-20に公開された[日本語公式Exam Guide][JA]の9区分に沿って読みます。英語版は[2026-10-09のExam Guide][EN]を副次の出典にします。問題・選択肢・解答はこのMarkdownに置きません。模試は [`databricks-de-professional-mock-exam.html`](databricks-de-professional-mock-exam.html) です。そのHTMLは旧10区分の60問のままで、冒頭の注意書きも古い案内のまま残しています。範囲の判断は、このガイドの0章を優先してください。
+本文は、2026-11-20に公開された[日本語公式Exam Guide][JA]の9区分に沿って読みます。英語版は[2026-10-09のExam Guide][EN]を副次の出典にします。問題・選択肢・解答はこのMarkdownに置きません。旧10区分の模試は [`databricks-de-professional-mock-exam.html`](databricks-de-professional-mock-exam.html)、9区分の難問ドリルは [`databricks-de-professional-hard-new-domains.html`](databricks-de-professional-hard-new-domains.html) です。旧10区分のHTMLは、冒頭の注意書きも古い案内のまま残しています。範囲の判断は、このガイドの0章を優先してください。解説動画の台本は [`video/README.md`](video/README.md) にあり、第0章の限定公開は [YouTube（13:20）](https://youtu.be/CadS9Lccr9o) です。動画の章番号は、組み替え前の番号です。
 
 ## 直近1週間の総復習
 
@@ -47,7 +47,9 @@
 - [ ] **7. データガバナンス（5%）**。タグとコメントは発見のため。権限の強制は別である。カタログ、スキーマ、オブジェクトへの権限継承を説明できる。
 - [ ] **9. データモデリング（5%）**。DeltaまたはIcebergのレイアウト（粒度に合うパーティション、アクセスに合うクラスタリング、コンパクション）。ディメンショナルモデル。事前集計のMaterialized Viewと、定義を再利用するUnity Catalog Metric Views。
 
-HTML模試の正答率は、公式の合否ではありません。模試は旧10区分なので、誤答の節番号は0.4の対応と0.6の表で、今の章へ読み替えます。
+HTML模試の正答率は、公式の合否ではありません。旧10区分の模試は [`databricks-de-professional-mock-exam.html`](databricks-de-professional-mock-exam.html) で、誤答の節番号は0.4の対応と0.6の表で、今の章へ読み替えます。9区分の難問は [`databricks-de-professional-hard-new-domains.html`](databricks-de-professional-hard-new-domains.html)（オリジナル60問、6セット×10問）です。問題文・選択肢・解答はこのMarkdownには書いていません。
+
+解説動画の台本は [`video/README.md`](video/README.md) です。第0章（13:20）は [YouTube（限定公開）](https://youtu.be/CadS9Lccr9o) にあります。動画の章番号は、このガイドを9区分へ組み替える前の番号です。動画の第2章はコスト（今の第5章）、第7章は取り込み（今の第2章）、第10章は共有（今の第2章）、付録Aは各章へ移した追加トピックです。
 
 ## 0. 試験の一次情報
 
@@ -1831,13 +1833,15 @@ Unity CatalogのMetric Viewは、売上純額のような指標の定義を一�
 
 ## 11. 模擬試験（HTML版）
 
-[`databricks-de-professional-mock-exam.html`](databricks-de-professional-mock-exam.html) をブラウザで開きます。旧10区分向けのオリジナル60問で、採点、選択肢別の解説、根拠リンク、分野別の成績、進捗の保存があります。配分は旧10区分の `build/domains.json` の `weight` と `count` に従い、第0.3節の9区分の問数とは一致しません。9区分用の模擬問題は、このMarkdownにもHTMLにも入れていません。
+[`databricks-de-professional-mock-exam.html`](databricks-de-professional-mock-exam.html) をブラウザで開きます。旧10区分向けのオリジナル60問で、採点、選択肢別の解説、根拠リンク、分野別の成績、進捗の保存があります。配分は旧10区分の `build/domains.json` の `weight` と `count` に従い、第0.3節の9区分の問数とは一致しません。
 
-HTML冒頭の注意書きは、この改訂より前の案内のままです。この改訂ではHTML、`questions.json`、`template.html`、`app.js`、`test.js` を変えていません。範囲、言語、配点は、このガイドの0章と2026-11-20の日本語PDFを優先してください。
+9区分の難問ドリルは [`databricks-de-professional-hard-new-domains.html`](databricks-de-professional-hard-new-domains.html) です。オリジナル60問を6セットに分け、配点は公式の9区分（23、12、12、10、15、8、5、10、5）に沿っています。問題文・選択肢・解答はこのMarkdownには書いていません。
+
+旧10区分のHTML冒頭の注意書きは、この改訂より前の案内のままです。旧10区分の `questions.json`、`template.html`、`app.js`、`test.js` は、9区分への組み替えでは変えていません。範囲、言語、配点は、このガイドの0章と2026-11-20の日本語PDFを優先してください。
 
 ### 追加の演習問題（外部リソース）
 
-第三者の問題は、このパックへコピーも翻訳転載もしていません。品質、著作権の由来、合格への効果は保証しません。公開リンクの到達記録は `build/source-checks.json` です。2026-11-30に、2026-11-20版の日本語ガイドURLがHTTP 200であることを確認しました。
+本リポジトリ内の9区分ドリルは [`databricks-de-professional-hard-new-domains.html`](databricks-de-professional-hard-new-domains.html) です。外部教材ではありません。第三者の問題は、このパックへコピーも翻訳転載もしていません。品質、著作権の由来、合格への効果は保証しません。公開リンクの到達記録は `build/source-checks.json` です。2026-11-30に、2026-11-20版の日本語ガイドURLがHTTP 200であることを確認しました。
 
 **公式（最優先）**
 

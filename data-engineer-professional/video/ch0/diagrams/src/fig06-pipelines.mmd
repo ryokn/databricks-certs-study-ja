@@ -1,0 +1,5 @@
+flowchart TB
+  DLT["旧：DLT"] -- "改称" --> LDP["Lakeflow Declarative Pipelines"]
+  OSS["OSS：Apache Spark<br/>Declarative Pipelines"] -- "土台" --> LDP
+  LDP --> EXT["Databricks拡張<br/>AUTO CDC など"]
+  OSS -. "全部あるとは<br/>限らない" .-> EXT

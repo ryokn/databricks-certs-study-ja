@@ -1,0 +1,12 @@
+0:00 この章で扱うこと（目次）
+0:21 コード開発は最大の23%（新試験の変化）
+0:54 Bundles：同じソースをdevからprodへ
+1:28 依存の失敗は環境ごとに切り分け
+1:59 UDFは制約で選ぶ
+2:30 Streaming TableかMaterialized Viewか
+3:03 AUTO CDCとSCD Type 1 / 2
+3:36 3つの「CDC」を混同しない
+4:01 状態付きStreaming：watermarkと出力モード
+4:37 checkpointとforeachBatchで復旧
+5:11 JobsのIf/ElseとFor Each
+5:36 まとめ：テストとひっかけ

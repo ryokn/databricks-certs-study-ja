@@ -8,7 +8,7 @@
 - 副次の出典は [英語公式Exam Guide（2026-10-09）](https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-9-Oct-2026.pdf)。同じ9区分、60問、120分。提供言語の欄は英語のみ。推奨経験は1年。日本語で受けるときの言語判断には使いません。
 - 日本語・英語の認定ページ（2026-11-30時点）は、評価欄が60問・120分である一方、配点表は旧10区分のままです。評価欄の推奨経験に「1年」はなく、FAQは全認定共通の6か月に触れます。日本語FAQの「90分」は、Associateとの比較が崩れた文の中にあり、Professionalの評価欄は120分です。ページとPDFの差は学習ガイド0章に並べています。
 - 切り替え前の日本語PDFは、今の主出典ではありません。共有10%とモデリング7%で合計106%になっていたこと、新しい試験の言語を英語のみとしていたことは、その版の記述です。
-- HTML模試は旧10区分の60問のままです。9区分の出題数は再現しません。模試のファイルはこの改訂では変えていません。
+- 旧10区分の模試は `databricks-de-professional-mock-exam.html`（60問）のままです。9区分の難問ドリルは `databricks-de-professional-hard-new-domains.html`（6セット×10問）です。旧10区分の模試ファイルは、この9区分への組み替えでは変えていません。
 
 ## ファイルと範囲
 
@@ -16,7 +16,17 @@
 |---|---|
 | `databricks-de-professional-study-guide.md` | 公式9区分を配点順の章にする。直近1週間の総復習、旧10区分からの対応、外れた目標、各項目の基礎・なぜ必要か・仕組み・頻出・罠・最小例、模試対応表、公式サンプルの要約、外部リソース |
 | `databricks-de-professional-mock-exam.html` | 全問オリジナル。問題・答え・解説はHTMLだけ。採点・分野別成績・localStorage・JSON進捗・モバイル表示。分野は旧10区分 |
+| `databricks-de-professional-hard-new-domains.html` | 公式9区分のオリジナル難問。6セット×10問。問題と解答はHTMLだけ |
 | `build/` | 問題データ、生成スクリプト、テスト、出典確認記録 |
+
+## 解説動画
+
+台本・ビルドスクリプト・チャプター表は [`video/`](video/) にあります。完成済みの mp4 と音声キャッシュは git に含めていません。動画ファイル名の「第N章」は、ガイドを9区分へ組み替える前の章番号です。今のガイドとの対応は、第1章がコード開発、第2章の動画がコスト（今の第5章）、第3章がデータ操作、第4章がモニタリング、第5章の動画がセキュリティ（今の第6章）、第6章の動画がデバッグ（今の第8章）、第7章の動画が取り込み（今の第2章）、第8章の動画がガバナンス（今の第7章）、第9章がモデリング、第10章の動画が共有（今の第2章）、付録Aが各章へ移した追加トピックです。一覧は [`video/README.md`](video/README.md) です。
+
+- 第0章の完成動画（ローカルファイル名 `dep-pro-ch0.mp4`、長さ 13:20.6）は git 管理外です。
+- YouTube（限定公開）: [第0章（13:20）](https://youtu.be/CadS9Lccr9o)
+
+各話の長さは [`video/README.md`](video/README.md) を参照してください。
 
 対応表は、意味を整理した**45学習目標＋8親項目＋1原文の継続断片＝54行**です。これらは本教材の整理数であり、公式が目標数をその数で公表したという意味ではありません。全54行を本文の独立見出しと問題番号へ対応づけます。見出し番号は旧章のまま残し、アンカー（`sec-1-a` から `sec-10-3`、`sec-2-1-1` を含む）も動かしていません。Section 6の「オーバーヘッドとメンテナンスの負担」は、前の文の継続が別の黒丸となっているため、独立見出しで注記しました。
 
@@ -56,6 +66,8 @@ python3 build/author_questions.py
 python3 build/checks.py
 python3 build/build.py
 node build/test.js
+python3 build/hard-new-domains/validate.py
+node build/hard-new-domains/test.js
 # 任意。requests が必要
 python3 build/check_links.py
 ```
