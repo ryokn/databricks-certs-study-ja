@@ -4,7 +4,7 @@
 
 > **2026-11-20以降の日本語受験が現行10区分か、新9区分かは、公式に明記されていません。** 日本語公式Exam Guide（Oct 2026_JA）は、試験日が2026-11-19以前なら現行試験、2026-11-20以降なら新しい試験で準備する、と日付で分けています。同じガイドは、新試験の提供言語を英語のみと書いています。認定ページは、確認時点では現行の10区分・59問・日本語ありの案内のままです。日付のルール、提供言語、認定ページの三つを並べても、11/20以降の日本語予約が新試験の日本語版なのか、現行試験の延長なのかは決まりません。予約画面の試験名・言語・問題数を確認し、可能なら認定サポートに範囲を問い合わせてください。範囲が確定するまでは、第1〜10章の現行10区分と、付録Aの新9区分の両方を読んでください。HTML模試は現行10区分の確認用です。
 
-非公式のオリジナル教材です。合格保証・実際の試験問題の再現ではありません。問題・解答・解説は別ファイル `databricks-de-professional-mock-exam.html` にのみ収録しています。
+非公式のオリジナル教材です。合格保証・実際の試験問題の再現ではありません。問題・解答・解説は `databricks-de-professional-mock-exam.html`（現行10区分）と `databricks-de-professional-hard-new-domains.html`（新9区分の難問）にのみ収録しています。
 
 ## 0. 試験概要・範囲対応・使い方・学習計画
 
@@ -1550,11 +1550,11 @@ SELECT * FROM external_sales.public.orders LIMIT 10;
 
 ## 12. 模擬試験（HTML版）
 
-[`databricks-de-professional-mock-exam.html`](databricks-de-professional-mock-exam.html) をブラウザで開いてください。**現行10ドメイン向けオリジナル60問**、答え合わせ・選択肢別の解説・根拠リンク・ドメイン別スコア・復元・進捗JSON出力に対応。模試配分は0.3の暫定配点に従います。新9区分の模擬問題はこのMarkdownにもHTMLにも入れていません。新範囲は付録Aと公式ガイドで確認します。
+[`databricks-de-professional-mock-exam.html`](databricks-de-professional-mock-exam.html) をブラウザで開いてください。**現行10ドメイン向けオリジナル60問**、答え合わせ・選択肢別の解説・根拠リンク・ドメイン別スコア・復元・進捗JSON出力に対応。模試配分は0.3の暫定配点に従います。新9区分の難問ドリルは [`databricks-de-professional-hard-new-domains.html`](databricks-de-professional-hard-new-domains.html)（オリジナル60問、6セット）。問題文・選択肢・解答はこのMarkdownには書いていません。
 
 ### 追加の演習問題（外部リソース）
 
-リンクは2026-11-07（JST）に実ページ到達を確認。第三者の問題は本パックへコピー・翻訳転載していません。実際の品質・著作権由来・合格効果まで保証するものではありません。
+リンクは2026-11-07（JST）に実ページ到達を確認。第三者の問題は本パックへコピー・翻訳転載していません。実際の品質・著作権由来・合格効果まで保証するものではありません。本リポジトリ内の新9区分ドリルは [`databricks-de-professional-hard-new-domains.html`](databricks-de-professional-hard-new-domains.html)（第12章）。外部教材ではありません。
 
 **公式（最優先）**
 1. [日本語公式Exam Guide][JA]：受験日別の範囲と公式サンプル。丸暗記でなく判断理由を説明。
@@ -1996,7 +1996,7 @@ Unity CatalogのMetric Viewは、売上純額のような指標の定義を一�
 1. 第1〜10章で、状態、依存、品質、権限、診断の基礎を説明できるところまで進む。
 2. A.2の表で、自分の弱点が引き継ぎか、統合か、削除か、分割による移動かを印付ける。
 3. A.4以降で、状態付きStreaming、SCD、Lakeflow Connect、Iceberg、VARIANT、ai_query、OpenSharing、Clean Rooms、Predictive Optimization、CLUSTER BY AUTO、Delta cache、ABAC、Metric Viewsを、現行の節と対にして読む。
-4. HTMLの60問は現行10区分の確認に使う。新範囲の演習は公式ガイドのサンプルを自分の言葉で説明し、可能なら専用の演習環境で最小例を追う。本書に新試験用の模擬問題は置いていません。
+4. HTMLの60問は現行10区分の確認に使う。新9区分の難問は [`databricks-de-professional-hard-new-domains.html`](databricks-de-professional-hard-new-domains.html)。問題文・選択肢・解答はこの付録に書いていません。
 5. 予約した日本語試験が現行59問だと分かったら、付録は差分の確認にとどめ、第1〜10章と模試を主にする。新60問だと分かったら、削除された目標を深追いせず、A.1の配点の厚い新1、新2、新3、新5から埋める。
 
 ### A.14 この付録で引き続き確認すること
