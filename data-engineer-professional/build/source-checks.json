@@ -194,12 +194,6 @@
       "title": "Install libraries | Databricks on AWS"
     },
     {
-      "url": "https://docs.databricks.com/aws/en/opensharing/",
-      "status": 200,
-      "final_url": "https://docs.databricks.com/aws/en/opensharing/",
-      "title": "What is OpenSharing? | Databricks on AWS"
-    },
-    {
       "url": "https://docs.databricks.com/aws/en/notebooks/debugger",
       "status": 200,
       "final_url": "https://docs.databricks.com/aws/en/notebooks/debugger",
@@ -210,6 +204,12 @@
       "status": 200,
       "final_url": "https://docs.databricks.com/aws/en/notebooks/testing",
       "title": "Unit testing for Databricks notebooks | Databricks on AWS"
+    },
+    {
+      "url": "https://docs.databricks.com/aws/en/opensharing/",
+      "status": 200,
+      "final_url": "https://docs.databricks.com/aws/en/opensharing/",
+      "title": "What is OpenSharing? | Databricks on AWS"
     },
     {
       "url": "https://docs.databricks.com/aws/en/optimizations/disk-cache",
@@ -356,6 +356,12 @@
       "title": null
     },
     {
+      "url": "https://www.databricks.com/jp/sites/default/files/2026-11/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-Oct-2026_JA.pdf",
+      "status": 200,
+      "final_url": "https://www.databricks.com/jp/sites/default/files/2026-11/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-Oct-2026_JA.pdf",
+      "title": null
+    },
+    {
       "url": "https://www.databricks.com/learn/certification/data-engineer-professional",
       "status": 200,
       "final_url": "https://www.databricks.com/learn/certification/data-engineer-professional",
@@ -384,6 +390,12 @@
       "status": 200,
       "final_url": "https://www.udemy.com/course/databricks-data-engineer-professional-jp-nt/",
       "title": "Databricks Data Engineer Professional 本番形式 模擬試験 全6回（計360問）"
+    },
+    {
+      "url": "https://youtu.be/CadS9Lccr9o",
+      "status": 200,
+      "final_url": "https://www.youtube.com/watch?v=CadS9Lccr9o&feature=youtu.be",
+      "title": null
     }
   ]
 }

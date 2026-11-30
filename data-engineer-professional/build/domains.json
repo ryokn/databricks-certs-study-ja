@@ -61,10 +61,10 @@
   },
   "newExam": {
     "id": "dep-outline-2026-11-20",
-    "label": "2026-11-20以降の新試験（9区分）",
+    "label": "2026-11-20公開の9区分（日本語あり）",
     "scoredQuestions": 60,
-    "weightSource": "日本語公式Exam Guide Oct 2026_JA の新しい試験アウトライン",
-    "note": "模試の採点、分野フィルタ、count は現行10区分のエントリだけを使う。newExam は学習用の配点であり、問題を持たない。",
+    "weightSource": "日本語公式Exam Guide（試験公開・ガイド更新 2026-11-20）。提供言語に日本語を含む。https://www.databricks.com/jp/sites/default/files/2026-11/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-Oct-2026_JA.pdf",
+    "note": "模試の採点、分野フィルタ、count は旧10区分のエントリだけを使う。newExam は学習用の配点であり、問題を持たない。HTML模試は旧10区分のままである。",
     "domains": [
       {
         "section": 1,
