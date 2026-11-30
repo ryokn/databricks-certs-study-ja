@@ -129,7 +129,7 @@ assert.equal(r('calculateScore(state, QUESTIONS.filter(q=>q.set===2)).graded'), 
 
 const reloaded = makeEnv();
 assert.equal(reloaded.run('QUESTIONS.filter(q=>q.set===1 && state.graded[q.id]).length'), 10);
-assert.equal(reloaded.run('STORAGE_KEY'), 'dep-study-ja-hard-new-domains-20261130-v1');
+assert.equal(reloaded.run('STORAGE_KEY'), 'dep-study-ja-hard-new-domains-20261130-v2');
 
 e.context.confirm = () => false;
 e.elements.reset.listeners.click();
