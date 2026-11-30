@@ -1,0 +1,4 @@
+0:00 9-1 大規模データ向けのスケーラブルなDeltaモデル
+1:05 9-2 Liquid Clusteringでレイアウト判断を簡素化
+1:48 9-3 Liquidとpartitioning／ZORDERを比較
+2:50 9-4 分析向けディメンショナルモデル

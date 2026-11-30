@@ -1,0 +1,39 @@
+{
+ "theme": "base",
+ "themeVariables": {
+  "fontFamily": "Noto Sans CJK JP, sans-serif",
+  "fontSize": "34px",
+  "primaryColor": "#e3f0ff",
+  "primaryBorderColor": "#2f6f4f",
+  "primaryTextColor": "#1b2233",
+  "lineColor": "#555555",
+  "edgeLabelBackground": "#fff7e0",
+  "actorBkg": "#e3f0ff",
+  "actorBorder": "#2f6f4f",
+  "noteBkgColor": "#fde68a",
+  "noteBorderColor": "#d97706"
+ },
+ "flowchart": {
+  "htmlLabels": true,
+  "padding": 12,
+  "nodeSpacing": 36,
+  "rankSpacing": 60,
+  "useMaxWidth": false,
+  "wrappingWidth": 420
+ },
+ "sequence": {
+  "actorFontSize": 34,
+  "messageFontSize": 32,
+  "noteFontSize": 32,
+  "actorMargin": 24,
+  "messageMargin": 26,
+  "boxMargin": 6,
+  "width": 230,
+  "useMaxWidth": false,
+  "height": 70,
+  "messageFontFamily": "Noto Sans CJK JP",
+  "actorFontFamily": "Noto Sans CJK JP",
+  "noteFontFamily": "Noto Sans CJK JP"
+ },
+ "markdownAutoWrap": false
+}

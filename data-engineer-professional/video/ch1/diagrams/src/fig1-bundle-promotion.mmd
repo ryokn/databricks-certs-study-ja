@@ -1,0 +1,5 @@
+flowchart LR
+  G["Git<br/>同じソース"] --> T["CIで<br/>テスト"]
+  T --> D["deploy<br/>-t dev"]
+  D --> P["deploy<br/>-t prod"]
+  N["ノートブックを<br/>手でコピー"] -. "再現不可" .-x P

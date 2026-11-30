@@ -1,0 +1,5 @@
+flowchart LR
+  Q("入力は<br/>追記だけ？") -->|はい| L("到着分を<br/>すぐ処理？")
+  Q -->|"いいえ<br/>過去も修正"| MV["Materialized View<br/>結果を正しく保つ"]
+  L -->|はい| ST["Streaming Table<br/>到着分だけ処理"]
+  L -->|"いいえ<br/>集計が目的"| MV
