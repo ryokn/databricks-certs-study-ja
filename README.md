@@ -1,8 +1,25 @@
 # Databricks 認定資格 学習ノート（日本語）
 
-個別に置いていた Databricks 認定の日本語学習教材を、試験ごとのディレクトリにまとめたリポジトリです。このリポジトリは現在 **非公開** です。公開に切り替えると、元が非公開だった教材も公開されます。
+個別に置いていた Databricks 認定の日本語学習教材を、試験ごとのディレクトリにまとめたリポジトリです。このリポジトリは **公開** です。[GitHub Pages](https://ryokn.github.io/databricks-certs-study-ja/)（`main` ブランチの `/`）から、HTML 教材をブラウザでそのまま閲覧できます。
 
 履歴は `git subtree` で各元リポジトリから取り込んでいます。
+
+## ブラウザで見る（GitHub Pages）
+
+ベース URL は https://ryokn.github.io/databricks-certs-study-ja/ です。HTML 教材は次のリンクから開けます。
+
+| 試験 | 内容 | 閲覧リンク |
+|------|------|------------|
+| Data Engineer Associate | 要点メモつき模擬問題（40問） | https://ryokn.github.io/databricks-certs-study-ja/data-engineer-associate/quiz/databricks-dea-quiz.html |
+| Data Engineer Associate | 弱点分野クイズ（CI/CD） | https://ryokn.github.io/databricks-certs-study-ja/data-engineer-associate/quiz/weak-cicd-quiz.html |
+| Data Engineer Associate | 弱点分野クイズ（取り込み） | https://ryokn.github.io/databricks-certs-study-ja/data-engineer-associate/quiz/weak-ingestion-quiz.html |
+| Data Engineer Associate | 弱点分野クイズ（Lakeflow Jobs） | https://ryokn.github.io/databricks-certs-study-ja/data-engineer-associate/quiz/weak-lakeflow-jobs-quiz.html |
+| Data Engineer Associate（初期版） | 練習問題（30問） | https://ryokn.github.io/databricks-certs-study-ja/data-engineer-associate/from-associate-grok/databricks-de-associate-practice.html |
+| Data Engineer Professional | 学習ガイド | https://ryokn.github.io/databricks-certs-study-ja/data-engineer-professional/databricks-de-professional-study-guide.html |
+| Data Engineer Professional | 模擬試験 | https://ryokn.github.io/databricks-certs-study-ja/data-engineer-professional/databricks-de-professional-mock-exam.html |
+| Data Engineer Professional | 新ドメイン難問集 | https://ryokn.github.io/databricks-certs-study-ja/data-engineer-professional/databricks-de-professional-hard-new-domains.html |
+| GenAI Engineer Associate | クイズ | https://ryokn.github.io/databricks-certs-study-ja/genai-engineer-associate/quiz.html |
+| GenAI Engineer Associate | ずんだもん復習動画（MP4） | https://ryokn.github.io/databricks-certs-study-ja/genai-engineer-associate/videos/review-zundamon.mp4 |
 
 ## 試験一覧
 
